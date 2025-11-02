@@ -1,0 +1,338 @@
+\doxysection{Districte Class Reference}
+\hypertarget{class_districte}{}\label{class_districte}\index{Districte@{Districte}}
+
+
+Classe que representa un districte i gestiona la seva informació relacionada amb habitants, estudis i nacionalitats.  
+
+
+
+
+{\ttfamily \#include $<$Districte.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_districte_a90130914220b5a689c48f54271d0c1df}{Districte}} ()
+\begin{DoxyCompactList}\small\item\em Constructor per defecte. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_districte_abace200ae59ab22e3b80865bfcf6f9df}{Districte}} (int codi\+Districte)
+\begin{DoxyCompactList}\small\item\em Constructor amb inicialització del codi del districte. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_districte_aea851e797bcefcdaf3c08e1176dc04b8}{afegir}} (int any, int codi\+Nivell\+Estudis, const string \&nivell\+Estudis, int any\+Naixement, int codi\+Nacionalitat, const string \&nom\+Nacionalitat, int seccio)
+\begin{DoxyCompactList}\small\item\em Afegeix una persona al districte. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{class_districte_aba6dabe785e21cba5778ecb754103d92}{obtenir\+Num\+Habitants}} (int any) const
+\begin{DoxyCompactList}\small\item\em Obté el nombre d\textquotesingle{}habitants d\textquotesingle{}un any específic. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{class_districte_ab66aae3b619f62940d7efb9f798b3877}{obtenir\+Edat\+Mitjana}} () const
+\begin{DoxyCompactList}\small\item\em Calcula l\textquotesingle{}edat mitjana dels habitants. \end{DoxyCompactList}\item 
+vector$<$ string $>$ \mbox{\hyperlink{class_districte_ab39a31487bd76f927608ab3ef02254ae}{resum\+Estudis}} () const
+\begin{DoxyCompactList}\small\item\em Obté un resum dels nivells d\textquotesingle{}estudis únics. \end{DoxyCompactList}\item 
+vector$<$ string $>$ \mbox{\hyperlink{class_districte_a17190a6a3cef0f4e676f99e394ff36e5}{resum\+Nacionalitats}} () const
+\begin{DoxyCompactList}\small\item\em Obté un resum de les nacionalitats úniques. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{class_districte_af3afab9688172f2c362c9fac1110b7fd}{compta\+Edat\+Nacionalitat}} (int any\+Naixement, int codi\+Nacionalitat) const
+\begin{DoxyCompactList}\small\item\em Compta el nombre d\textquotesingle{}habitants d\textquotesingle{}una edat i nacionalitat especificades. \end{DoxyCompactList}\item 
+const map$<$ int, vector$<$ \mbox{\hyperlink{class_persona}{Persona}} $>$ $>$ \& \mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenir\+Habitants\+Per\+Any}} () const
+\begin{DoxyCompactList}\small\item\em Obté els habitants registrats per any. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_districte_a8760ec5db410209e5886b69e4a7ccbf6}{estudis\+Unics\+Per\+Any}} (int any) const
+\begin{DoxyCompactList}\small\item\em Compta el nombre d\textquotesingle{}estudis únics d\textquotesingle{}un any. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{obtenir\+Nom}} () const
+\begin{DoxyCompactList}\small\item\em Obté el nom del districte basat en el seu codi. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Classe que representa un districte i gestiona la seva informació relacionada amb habitants, estudis i nacionalitats. 
+
+Definition at line \mbox{\hyperlink{_districte_8h_source_l00019}{19}} of file \mbox{\hyperlink{_districte_8h_source}{Districte.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_districte_a90130914220b5a689c48f54271d0c1df}\index{Districte@{Districte}!Districte@{Districte}}
+\index{Districte@{Districte}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{Districte()}{Districte()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_districte_a90130914220b5a689c48f54271d0c1df} 
+Districte\+::\+Districte (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructor per defecte. 
+
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Crea un objecte \doxylink{class_districte}{Districte} sense inicialitzar el codi del districte. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00009}{9}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_abace200ae59ab22e3b80865bfcf6f9df}\index{Districte@{Districte}!Districte@{Districte}}
+\index{Districte@{Districte}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{Districte()}{Districte()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_districte_abace200ae59ab22e3b80865bfcf6f9df} 
+Districte\+::\+Districte (\begin{DoxyParamCaption}\item[{int}]{codi\+Districte}{}\end{DoxyParamCaption})}
+
+
+
+Constructor amb inicialització del codi del districte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em codi\+Districte} & Codi del districte (1-\/6). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+codi\+Districte pertany a \mbox{[}1, 6\mbox{]}. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Crea un objecte \doxylink{class_districte}{Districte} amb el codi especificat inicialitzat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00010}{10}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_districte_aea851e797bcefcdaf3c08e1176dc04b8}\index{Districte@{Districte}!afegir@{afegir}}
+\index{afegir@{afegir}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{afegir()}{afegir()}}
+{\footnotesize\ttfamily \label{class_districte_aea851e797bcefcdaf3c08e1176dc04b8} 
+void Districte\+::afegir (\begin{DoxyParamCaption}\item[{int}]{any}{, }\item[{int}]{codi\+Nivell\+Estudis}{, }\item[{const string \&}]{nivell\+Estudis}{, }\item[{int}]{any\+Naixement}{, }\item[{int}]{codi\+Nacionalitat}{, }\item[{const string \&}]{nom\+Nacionalitat}{, }\item[{int}]{seccio}{}\end{DoxyParamCaption})}
+
+
+
+Afegeix una persona al districte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & Any d\textquotesingle{}inscripció de la persona. \\
+\hline
+{\em codi\+Nivell\+Estudis} & Codi del nivell d\textquotesingle{}estudis. \\
+\hline
+{\em nivell\+Estudis} & Descripció del nivell d\textquotesingle{}estudis. \\
+\hline
+{\em any\+Naixement} & Any de naixement de la persona. \\
+\hline
+{\em codi\+Nacionalitat} & Codi de la nacionalitat. \\
+\hline
+{\em nom\+Nacionalitat} & Nom de la nacionalitat. \\
+\hline
+{\em seccio} & Secció del districte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+any \texorpdfstring{$>$}{>} 0, codi\+Nivell\+Estudis \texorpdfstring{$>$}{>} 0, nivell\+Estudis no buit, any\+Naixement \texorpdfstring{$>$}{>} 0, codi\+Nacionalitat \texorpdfstring{$>$}{>} 0, nom\+Nacionalitat no buit, seccio \texorpdfstring{$>$}{>} 0. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Afegeix una persona al districte en l’any i la secció especificats amb els seus detalls. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00012}{12}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_af3afab9688172f2c362c9fac1110b7fd}\index{Districte@{Districte}!comptaEdatNacionalitat@{comptaEdatNacionalitat}}
+\index{comptaEdatNacionalitat@{comptaEdatNacionalitat}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{comptaEdatNacionalitat()}{comptaEdatNacionalitat()}}
+{\footnotesize\ttfamily \label{class_districte_af3afab9688172f2c362c9fac1110b7fd} 
+long Districte\+::compta\+Edat\+Nacionalitat (\begin{DoxyParamCaption}\item[{int}]{any\+Naixement}{, }\item[{int}]{codi\+Nacionalitat}{}\end{DoxyParamCaption}) const}
+
+
+
+Compta el nombre d\textquotesingle{}habitants d\textquotesingle{}una edat i nacionalitat especificades. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any\+Naixement} & Any de naixement dels habitants. \\
+\hline
+{\em codi\+Nacionalitat} & Codi de la nacionalitat. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nombre d\textquotesingle{}habitants que compleixen amb les condicions especificades. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+any\+Naixement i codi\+Nacionalitat han de correspondre a habitants registrats. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nombre d’habitants que compleixen amb l’any de naixement i nacionalitat especificats. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00053}{53}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_a8760ec5db410209e5886b69e4a7ccbf6}\index{Districte@{Districte}!estudisUnicsPerAny@{estudisUnicsPerAny}}
+\index{estudisUnicsPerAny@{estudisUnicsPerAny}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{estudisUnicsPerAny()}{estudisUnicsPerAny()}}
+{\footnotesize\ttfamily \label{class_districte_a8760ec5db410209e5886b69e4a7ccbf6} 
+int Districte\+::estudis\+Unics\+Per\+Any (\begin{DoxyParamCaption}\item[{int}]{any}{}\end{DoxyParamCaption}) const}
+
+
+
+Compta el nombre d\textquotesingle{}estudis únics d\textquotesingle{}un any. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & Any d\textquotesingle{}interès. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nombre d\textquotesingle{}estudis únics registrats per a l\textquotesingle{}any especificat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+any ha de ser vàlid i estar registrat al districte. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nombre d’estudis únics registrats per a l’any especificat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00070}{70}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_ab66aae3b619f62940d7efb9f798b3877}\index{Districte@{Districte}!obtenirEdatMitjana@{obtenirEdatMitjana}}
+\index{obtenirEdatMitjana@{obtenirEdatMitjana}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{obtenirEdatMitjana()}{obtenirEdatMitjana()}}
+{\footnotesize\ttfamily \label{class_districte_ab66aae3b619f62940d7efb9f798b3877} 
+double Districte\+::obtenir\+Edat\+Mitjana (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Calcula l\textquotesingle{}edat mitjana dels habitants. 
+
+\begin{DoxyReturn}{Returns}
+Edat mitjana dels habitants registrats al districte. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L’objecte \doxylink{class_districte}{Districte} ha d’estar inicialitzat correctament. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna la mitjana d’edat dels habitants registrats al districte. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00028}{28}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}\index{Districte@{Districte}!obtenirHabitantsPerAny@{obtenirHabitantsPerAny}}
+\index{obtenirHabitantsPerAny@{obtenirHabitantsPerAny}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{obtenirHabitantsPerAny()}{obtenirHabitantsPerAny()}}
+{\footnotesize\ttfamily \label{class_districte_a005cfd7597ee823d9cfa1d592008b0ef} 
+const map$<$ int, vector$<$ \mbox{\hyperlink{class_persona}{Persona}} $>$ $>$ \& Districte\+::obtenir\+Habitants\+Per\+Any (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté els habitants registrats per any. 
+
+\begin{DoxyReturn}{Returns}
+Mapa amb els anys i els vectors de persones registrades al districte. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L’objecte \doxylink{class_districte}{Districte} ha d’estar inicialitzat correctament. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un mapa amb els anys i els vectors de persones registrades al districte. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00083}{83}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}\index{Districte@{Districte}!obtenirNom@{obtenirNom}}
+\index{obtenirNom@{obtenirNom}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{obtenirNom()}{obtenirNom()}}
+{\footnotesize\ttfamily \label{class_districte_abdc6aa6eeed58870d78ea5cffb34720e} 
+string Districte\+::obtenir\+Nom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nom del districte basat en el seu codi. 
+
+\begin{DoxyReturn}{Returns}
+Nom del districte. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L’objecte \doxylink{class_districte}{Districte} ha d’estar inicialitzat correctament i codi ha de ser vàlid. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nom del districte basat en el seu codi. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00087}{87}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_aba6dabe785e21cba5778ecb754103d92}\index{Districte@{Districte}!obtenirNumHabitants@{obtenirNumHabitants}}
+\index{obtenirNumHabitants@{obtenirNumHabitants}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{obtenirNumHabitants()}{obtenirNumHabitants()}}
+{\footnotesize\ttfamily \label{class_districte_aba6dabe785e21cba5778ecb754103d92} 
+long Districte\+::obtenir\+Num\+Habitants (\begin{DoxyParamCaption}\item[{int}]{any}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nombre d\textquotesingle{}habitants d\textquotesingle{}un any específic. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & Any d\textquotesingle{}interès. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nombre d\textquotesingle{}habitants registrats a l\textquotesingle{}any especificat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L’objecte \doxylink{class_districte}{Districte} ha d’estar inicialitzat correctament. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nombre d’habitants registrats a l’any especificat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_ab39a31487bd76f927608ab3ef02254ae}\index{Districte@{Districte}!resumEstudis@{resumEstudis}}
+\index{resumEstudis@{resumEstudis}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{resumEstudis()}{resumEstudis()}}
+{\footnotesize\ttfamily \label{class_districte_ab39a31487bd76f927608ab3ef02254ae} 
+vector$<$ string $>$ Districte\+::resum\+Estudis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté un resum dels nivells d\textquotesingle{}estudis únics. 
+
+\begin{DoxyReturn}{Returns}
+Vector amb els nivells d’estudis únics registrats al districte. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L’objecte \doxylink{class_districte}{Districte} ha d’estar inicialitzat correctament. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un vector amb els nivells d’estudis únics registrats al districte. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00045}{45}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+\Hypertarget{class_districte_a17190a6a3cef0f4e676f99e394ff36e5}\index{Districte@{Districte}!resumNacionalitats@{resumNacionalitats}}
+\index{resumNacionalitats@{resumNacionalitats}!Districte@{Districte}}
+\doxysubsubsection{\texorpdfstring{resumNacionalitats()}{resumNacionalitats()}}
+{\footnotesize\ttfamily \label{class_districte_a17190a6a3cef0f4e676f99e394ff36e5} 
+vector$<$ string $>$ Districte\+::resum\+Nacionalitats (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté un resum de les nacionalitats úniques. 
+
+\begin{DoxyReturn}{Returns}
+Vector amb les nacionalitats úniques registrades al districte. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L’objecte \doxylink{class_districte}{Districte} ha d’estar inicialitzat correctament. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un vector amb les nacionalitats úniques registrades al districte. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_districte_8cpp_source_l00049}{49}} of file \mbox{\hyperlink{_districte_8cpp_source}{Districte.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_districte_8h}{Districte.\+h}}\item 
+Districte.\+cpp\end{DoxyCompactItemize}

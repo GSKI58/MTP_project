@@ -1,0 +1,457 @@
+\doxysection{Padro.\+cpp}
+\hypertarget{_padro_8cpp_source}{}\label{_padro_8cpp_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}Padro.h"{}}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}eines.h"{}}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00005}00005\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00008}\mbox{\hyperlink{class_padro_a1570f530f2c493e4ac8cc8f4910a0c0f}{00008}}\ \mbox{\hyperlink{class_padro_a1570f530f2c493e4ac8cc8f4910a0c0f}{Padro::Padro}}()\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00009}00009\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 1;\ i\ <=\ 6;\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00010}00010\ \ \ \ \ \ \ \ \ districtes[i]\ =\ \mbox{\hyperlink{class_districte}{Districte}}(i);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00011}00011\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00012}00012\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00014}\mbox{\hyperlink{class_padro_ac75d33c1e3e722a3f45e7ede2ffb1523}{00014}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_padro_ac75d33c1e3e722a3f45e7ede2ffb1523}{Padro::llegirDades}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00015}00015\ \ \ \ \ ifstream\ f(path);\ \textcolor{comment}{//\ Abrir\ el\ archivo}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00016}00016\ \ \ \ \ \textcolor{keywordflow}{if}\ (!f.is\_open())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Error:\ No\ se\ puede\ abrir\ el\ archivo."{}}\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;\ \textcolor{comment}{//\ Retornar\ error\ si\ no\ se\ puede\ abrir\ el\ archivo}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00019}00019\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00021}00021\ \ \ \ \ \textcolor{keywordtype}{string}\ linia;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00022}00022\ \ \ \ \ getline(f,\ linia);\ \textcolor{comment}{//\ Leer\ y\ descartar\ la\ cabecera\ del\ archivo}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{int}\ numLinies\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{while}\ (getline(f,\ linia))\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Tokenizar\ la\ línea\ utilizando\ Eines::tokens}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \ \ \ \ vector<string>\ tokens\ =\ ::tokens(linia,\ \textcolor{charliteral}{','},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Verificar\ que\ la\ línea\ tiene\ suficientes\ columnas}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tokens.size()\ <\ 18)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Línea\ incompleta\ o\ mal\ formada:\ "{}}\ <<\ linia\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ Pasar\ a\ la\ siguiente\ línea}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Inicializar\ los\ valores}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ 0,\ districte\ =\ 0,\ seccio\ =\ 0,\ codiNivellEstudis\ =\ 0,\ anyNaixement\ =\ 0,\ codiNacionalitat\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ nivellEstudis\ =\ tokens[5],\ nomNacionalitat\ =\ tokens[12];}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Intentar\ convertir\ cada\ campo\ numérico}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ any\ =\ stoi(tokens[0]);\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)\ \{\ any\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ districte\ =\ stoi(tokens[1]);\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)\ \{\ districte\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ seccio\ =\ stoi(tokens[2]);\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)\ \{\ seccio\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ codiNivellEstudis\ =\ stoi(tokens[4]);\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)\ \{\ codiNivellEstudis\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ anyNaixement\ =\ stoi(tokens[6]);\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)\ \{\ anyNaixement\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{\ codiNacionalitat\ =\ stoi(tokens[11]);\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (...)\ \{\ codiNacionalitat\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Si\ \`{}any`\ o\ \`{}districte`\ son\ inválidos,\ continuar\ con\ la\ siguiente\ línea}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (any\ ==\ -\/1\ ||\ districte\ ==\ -\/1)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Datos\ clave\ no\ válidos\ en\ línea:\ "{}}\ <<\ linia\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ anysRegistrats.insert(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Crear\ objeto\ Persona}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_persona}{Persona}}\ persona(codiNivellEstudis,\ nivellEstudis,\ anyNaixement,}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ codiNacionalitat,\ nomNacionalitat,\ seccio);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ habitantsPerAny[any].push\_back(persona);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Agregar\ persona\ al\ distrito\ correspondiente}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (districtes.find(districte)\ !=\ districtes.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ districtes[districte].afegir(any,\ codiNivellEstudis,\ nivellEstudis,}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ anyNaixement,\ codiNacionalitat,\ nomNacionalitat,\ seccio);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Districte\ no\ válido\ en\ línea:\ "{}}\ <<\ linia\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ numLinies++;\ \textcolor{comment}{//\ Incrementar\ el\ contador\ de\ líneas\ procesadas}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ exception\&\ e)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Error\ procesando\ línea:\ "{}}\ <<\ linia\ <<\ \textcolor{stringliteral}{"{}\ -\/\ "{}}\ <<\ e.what()\ <<\ endl;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ Pasar\ a\ la\ siguiente\ línea\ si\ hay\ un\ error}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00082}00082\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00083}00083\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00085}00085\ \ \ \ \ f.close();\ \textcolor{comment}{//\ Cerrar\ el\ archivo}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00086}00086\ \ \ \ \ \textcolor{keywordflow}{return}\ numLinies;\ \textcolor{comment}{//\ Retornar\ el\ número\ de\ líneas\ procesadas\ correctamente}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00087}00087\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00091}\mbox{\hyperlink{class_padro_adb50ebb9b5b9293d2e0b5d5ea904a31d}{00091}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_padro_adb50ebb9b5b9293d2e0b5d5ea904a31d}{Padro::existeixAny}}(\textcolor{keywordtype}{int}\ any)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordtype}{bool}\ trobat\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{if}\ (anysRegistrats.find(any)\ !=\ anysRegistrats.end())\ trobat\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{return}\ trobat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00097}00097\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00099}\mbox{\hyperlink{class_padro_a7907328c1f8c9847391ce4152f09ca82}{00099}}\ vector<long>\ \mbox{\hyperlink{class_padro_a7907328c1f8c9847391ce4152f09ca82}{Padro::obtenirNumHabitantsPerDistricte}}(\textcolor{keywordtype}{int}\ any)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00100}00100\ \ \ \ \ vector<long>\ habitantsPerDistricte(6,\ 0);\ \textcolor{comment}{//Hi\ ha\ 6\ districtes\ }}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 1;\ i\ <=\ 6;\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (districtes.find(i)\ !=\ districtes.end())\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ habitantsPerDistricte[i\ -\/\ 1]\ =\ districtes.find(i)-\/>second.obtenirNumHabitants(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00106}00106\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00108}00108\ \ \ \ \ \textcolor{keywordflow}{return}\ habitantsPerDistricte;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00109}00109\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00111}\mbox{\hyperlink{class_padro_a655cb85928afe9a416ce324e90ad5028}{00111}}\ map<int,\ long>\ \mbox{\hyperlink{class_padro_a655cb85928afe9a416ce324e90ad5028}{Padro::obtenirNumHabitantsPerSeccio}}(\textcolor{keywordtype}{int}\ any,\ \textcolor{keywordtype}{int}\ districte)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00112}00112\ \ \ \ \ map<int,\ long>\ habitantsPerSeccio;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00114}00114\ \ \ \ \ \textcolor{comment}{//\ Buscar\ el\ distrito}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00115}00115\ \ \ \ \ \textcolor{keyword}{auto}\ itDistricte\ =\ districtes.find(districte);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00116}00116\ \ \ \ \ \textcolor{keywordflow}{if}\ (itDistricte\ ==\ districtes.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ habitantsPerSeccio;\ \textcolor{comment}{//\ Retorna\ buit\ si\ no\ existeix}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00118}00118\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00120}00120\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districteObj\ =\ itDistricte-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00121}00121\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00122}00122\ \ \ \ \ \textcolor{comment}{//Obtenir\ habitants\ per\ any}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00123}00123\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ habitantsPerAny\ =\ districteObj.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00124}00124\ \ \ \ \ \textcolor{keyword}{auto}\ itAny\ =\ habitantsPerAny.find(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00125}00125\ \ \ \ \ \textcolor{keywordflow}{if}\ (itAny\ ==\ habitantsPerAny.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00126}00126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ habitantsPerSeccio;\ \textcolor{comment}{//Retorna\ buit\ si\ any\ no\ existeix}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00127}00127\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00129}00129\ \ \ \ \ \textcolor{comment}{//Contar\ per\ seccio}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00130}00130\ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ itAny-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00131}00131\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00132}00132\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ seccio\ =\ persona.obtenirSeccio();\ \textcolor{comment}{//\ Obtener\ sección}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00133}00133\ \ \ \ \ \ \ \ \ habitantsPerSeccio[seccio]++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00134}00134\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00136}00136\ \ \ \ \ \textcolor{keywordflow}{return}\ habitantsPerSeccio;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00137}00137\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00139}\mbox{\hyperlink{class_padro_a875c51ab7323045e333ccbfcb07c1c45}{00139}}\ ResumEstudis\ \mbox{\hyperlink{class_padro_a875c51ab7323045e333ccbfcb07c1c45}{Padro::resumEstudis}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00140}00140\ \ \ \ \ ResumEstudis\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00142}00142\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ pair\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00143}00143\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ pair.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ pair.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00145}00145\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00147}00147\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//Obtenim\ el\ nivell\ d'estudis\ de\ la\ persona}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00148}00148\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ nivellEstudis\ =\ persona.obtenirNivellEstudis();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00150}00150\ \ \ \ \ \ \ \ \ \ \ \ \ resum[any].insert(nivellEstudis);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00151}00151\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00152}00152\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00153}00153\ \ \ \ \ \textcolor{keywordflow}{return}\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00154}00154\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00156}\mbox{\hyperlink{class_padro_a7abf15790e89639d7bbbdb1965a3aea1}{00156}}\ map<int,\ int>\ \mbox{\hyperlink{class_padro_a7abf15790e89639d7bbbdb1965a3aea1}{Padro::nombreEstudisDistricte}}(\textcolor{keywordtype}{int}\ districte)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00157}00157\ \ \ \ \ map<int,\ int>\ numEstudisPerAny;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00159}00159\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ districtes.find(districte);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00160}00160\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ districtes.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districteObj\ =\ it-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00162}00162\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00163}00163\ \ \ \ \ \ \ \ \ \textcolor{comment}{//Recorrem\ els\ anys\ en\ districtes\ que\ tenen\ habitants}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ pair\ :\ districteObj.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ pair.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00166}00166\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ numEstudisPerAny[any]\ =\ districteObj.\mbox{\hyperlink{class_districte_a8760ec5db410209e5886b69e4a7ccbf6}{estudisUnicsPerAny}}(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00169}00169\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00170}00170\ \ \ \ \ \textcolor{keywordflow}{return}\ numEstudisPerAny;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00171}00171\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00172}00172\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00173}\mbox{\hyperlink{class_padro_a03264959db8614688bdb84969a36c826}{00173}}\ ResumNivellEstudis\ \mbox{\hyperlink{class_padro_a03264959db8614688bdb84969a36c826}{Padro::resumNivellEstudis}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00174}00174\ \ \ \ \ ResumNivellEstudis\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00176}00176\ \ \ \ \ map<int,\ long>\ anysHabitants\ =\ \mbox{\hyperlink{class_padro_a59658d3507d7bd123aecc71b146256f0}{obtenirNumHabitantsPerAny}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00177}00177\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00178}00178\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entrada\ :\ anysHabitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00179}00179\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ entrada.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00180}00180\ \ \ \ \ \ \ \ \ vector<pair<double,\ char>>\ nivellsPromig(6,\ \{\ 0.0,\ \textcolor{charliteral}{'\ '}\ \});}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00181}00181\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00182}00182\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ maxPromig\ =\ -\/1.0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00183}00183\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ minPromig\ =\ numeric\_limits<double>::max();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00184}00184\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ districteMax\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00185}00185\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ districteMin\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ districte\ =\ 1;\ districte\ <=\ 6;\ ++districte)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ districtes.find(districte);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ districtes.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ dist\ =\ it-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ numHabitants\ =\ dist.\mbox{\hyperlink{class_districte_aba6dabe785e21cba5778ecb754103d92}{obtenirNumHabitants}}(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00192}00192\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (numHabitants\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00194}00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ habitantsPerAny\ =\ dist.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00195}00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ itAny\ =\ habitantsPerAny.find(any);;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (itAny\ !=\ dist.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ itAny-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00198}00198\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ sumaCodisEstudis\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00200}00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sumaCodisEstudis\ +=\ persona.obtenirCodiNivellEstudis();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ promig\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(sumaCodisEstudis)\ /\ numHabitants;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nivellsPromig[districte\ -\/\ 1].first\ =\ promig;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00206}00206\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (promig\ >\ maxPromig)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ maxPromig\ =\ promig;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00209}00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ districteMax\ =\ districte\ -\/\ 1;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (promig\ <\ minPromig)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ minPromig\ =\ promig;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ districteMin\ =\ districte\ -\/\ 1;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00218}00218\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00219}00219\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00220}00220\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (districteMax\ !=\ -\/1)\ nivellsPromig[districteMax].second\ =\ \textcolor{charliteral}{'+'};}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00221}00221\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (districteMin\ !=\ -\/1)\ nivellsPromig[districteMin].second\ =\ \textcolor{charliteral}{'-\/'};}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00222}00222\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00223}00223\ \ \ \ \ \ \ \ \ resum[any]\ =\ nivellsPromig;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00224}00224\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00225}00225\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00226}00226\ \ \ \ \ \textcolor{keywordflow}{return}\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00227}00227\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00228}00228\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00229}\mbox{\hyperlink{class_padro_a59658d3507d7bd123aecc71b146256f0}{00229}}\ map<int,\ long>\ \mbox{\hyperlink{class_padro_a59658d3507d7bd123aecc71b146256f0}{Padro::obtenirNumHabitantsPerAny}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00230}00230\ \ \ \ \ map<int,\ long>\ numHabitantsPerAny;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00231}00231\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00232}00232\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ pair\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00233}00233\ \ \ \ \ \ \ \ \ numHabitantsPerAny[pair.first]\ =\ pair.second.size();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00234}00234\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00235}00235\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00236}00236\ \ \ \ \ \textcolor{keywordflow}{return}\ numHabitantsPerAny;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00237}00237\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00238}00238\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00239}\mbox{\hyperlink{class_padro_a46c7333bb9e7ce257c0ebc07f242fc74}{00239}}\ ResumNacionalitats\ \mbox{\hyperlink{class_padro_a46c7333bb9e7ce257c0ebc07f242fc74}{Padro::resumNacionalitat}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00240}00240\ \ \ \ \ ResumNacionalitats\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00241}00241\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00242}00242\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entrada\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00243}00243\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ entrada.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00244}00244\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ entrada.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00245}00245\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00246}00246\ \ \ \ \ \ \ \ \ map<string,\ int>\ comptadorNacionalitats;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00247}00247\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00248}00248\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00249}00249\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ nacionalitat\ =\ persona.obtenirNomNacionalitat();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00250}00250\ \ \ \ \ \ \ \ \ \ \ \ \ comptadorNacionalitats[nacionalitat]++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00251}00251\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00252}00252\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00253}00253\ \ \ \ \ \ \ \ \ vector<pair<string,\ int>>\ nacionalitatsOrdenades(comptadorNacionalitats.begin(),\ comptadorNacionalitats.end());}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00254}00254\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00255}00255\ \ \ \ \ \ \ \ \ sort(nacionalitatsOrdenades.begin(),\ nacionalitatsOrdenades.end(),}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00256}00256\ \ \ \ \ \ \ \ \ \ \ \ \ [](\textcolor{keyword}{const}\ pair<string,\ int>\&\ a,\ \textcolor{keyword}{const}\ pair<string,\ int>\&\ b)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00257}00257\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ return\ a.second\ >\ b.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00258}00258\ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00259}00259\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00260}00260\ \ \ \ \ \ \ \ \ resum[any]\ =\ nacionalitatsOrdenades;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00261}00261\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00262}00262\ \ \ \ \ \textcolor{keywordflow}{return}\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00263}00263\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00264}00264\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00265}\mbox{\hyperlink{class_padro_aba2ed2ad94a28917ab20f43a5100f42e}{00265}}\ map<int,\ string>\ \mbox{\hyperlink{class_padro_aba2ed2ad94a28917ab20f43a5100f42e}{Padro::movimentsComunitat}}(\textcolor{keywordtype}{int}\ codiNacionalitat)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00266}00266\ \ \ \ \ map<int,\ string>\ resultat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00267}00267\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00268}00268\ \ \ \ \ \textcolor{comment}{//\ Iteramos\ sobre\ todos\ los\ años registrados}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00269}00269\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ any\ :\ anysRegistrats)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00270}00270\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ districteMax\ =\ \textcolor{stringliteral}{"{}No\ té habitants"{}};\ \textcolor{comment}{//\ Inicializamos\ con\ un\ valor\ predeterminado}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00271}00271\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ maxHabitants\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Máximo\ número\ de\ habitantes\ encontrado}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00272}00272\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00273}00273\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Iteramos\ sobre\ todos\ los\ distritos}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00274}00274\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ pair\ :\ districtes)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00275}00275\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districte\ =\ pair.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00276}00276\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00277}00277\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Obtenemos\ los\ habitantes\ del\ distrito\ en\ el\ año especificado}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00278}00278\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ itAny\ =\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().find(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00279}00279\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (itAny\ !=\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00280}00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ itAny-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00281}00281\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00282}00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Contamos\ los\ habitantes\ de\ la\ nacionalidad\ especificada}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00283}00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ count\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00284}00284\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00285}00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (persona.obtenirCodiPaisNaixement()\ ==\ codiNacionalitat)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00286}00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ count++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00287}00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00288}00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00289}00289\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00290}00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Si\ el\ distrito\ actual\ tiene\ más habitantes,\ lo\ actualizamos}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00291}00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (count\ >\ maxHabitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00292}00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ maxHabitants\ =\ count;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00293}00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ districteMax\ =\ districte.\mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{obtenirNom}}();\ \textcolor{comment}{//\ Obtenemos\ el\ nombre\ del\ distrito}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00294}00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00295}00295\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00296}00296\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00297}00297\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00298}00298\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Guardamos\ el\ resultado\ para\ el\ año actual}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00299}00299\ \ \ \ \ \ \ \ \ resultat[any]\ =\ districteMax;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00300}00300\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00302}00302\ \ \ \ \ \textcolor{keywordflow}{return}\ resultat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00303}00303\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00304}00304\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00305}00305\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00306}\mbox{\hyperlink{class_padro_a041d21293f09b3fb1ee9d22ece13bef6}{00306}}\ ResumEdat\ \mbox{\hyperlink{class_padro_a041d21293f09b3fb1ee9d22ece13bef6}{Padro::resumEdat}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00307}00307\ \ \ \ \ ResumEdat\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00308}00308\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00309}00309\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entrada\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00310}00310\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ entrada.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00311}00311\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00312}00312\ \ \ \ \ \ \ \ \ vector<pair<string,\ double>>\ edatPromigDistricte;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00313}00313\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00314}00314\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entradaDistricte\ :\ districtes)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00315}00315\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ districteNum\ =\ entradaDistricte.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00316}00316\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districte\ =\ entradaDistricte.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00317}00317\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00318}00318\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ sumaEdats\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00319}00319\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ numHabitants\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00320}00320\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00321}00321\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().at(any))\ \{\textcolor{comment}{//Falta\ rectificar}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00322}00322\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ edat\ =\ any\ -\/\ persona.obtenirAnyNaixement();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00323}00323\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sumaEdats\ +=\ edat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00324}00324\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ numHabitants++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00325}00325\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00326}00326\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00327}00327\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (numHabitants\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00328}00328\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ promigEdat\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(sumaEdats)\ /\ numHabitants;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00329}00329\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ edatPromigDistricte.push\_back(\{\ districte.\mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{obtenirNom}}(),\ promigEdat\});}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00330}00330\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00331}00331\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00332}00332\ \ \ \ \ \ \ \ \ sort(edatPromigDistricte.begin(),\ edatPromigDistricte.end(),}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00333}00333\ \ \ \ \ \ \ \ \ \ \ \ \ [](\textcolor{keyword}{const}\ pair<string,\ double>\&\ a,\ \textcolor{keyword}{const}\ pair<string,\ double>\&\ b)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00334}00334\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ return\ a.second\ <\ b.second;\ \textcolor{comment}{//\ ordre\ ascendent}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00335}00335\ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00336}00336\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00337}00337\ \ \ \ \ \ \ \ \ resum[any]\ =\ edatPromigDistricte;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00338}00338\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00339}00339\ \ \ \ \ \textcolor{keywordflow}{return}\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00340}00340\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00341}00341\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00342}\mbox{\hyperlink{class_padro_a0d4996420f913cc011b979909c625c86}{00342}}\ map<int,\ string>\ \mbox{\hyperlink{class_padro_a0d4996420f913cc011b979909c625c86}{Padro::movimentVells}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00343}00343\ \ \ \ \ map<int,\ string>\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00344}00344\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00345}00345\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entrada\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00346}00346\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ any\ =\ entrada.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00347}00347\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00348}00348\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ maxEdatPromig\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00349}00349\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ districteMax;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00350}00350\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00351}00351\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ districteEntrada\ :\ districtes)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00352}00352\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ districteNum\ =\ districteEntrada.first;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00353}00353\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districte\ =\ districteEntrada.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00354}00354\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00355}00355\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ sumaEdats\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00356}00356\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ numHabitants\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00357}00357\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00358}00358\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().find(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00359}00359\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00360}00360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ it-\/>second)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00361}00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ edat\ =\ any\ -\/\ persona.\mbox{\hyperlink{class_persona_a274d0ed5d128c75dac2101a51d2d38c1}{obtenirAnyNaixement}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00362}00362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ sumaEdats\ +=\ edat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00363}00363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ numHabitants++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00364}00364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00365}00365\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00366}00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (numHabitants\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00367}00367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ edatPromig\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}\ (sumaEdats)\ /\ numHabitants;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00368}00368\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00369}00369\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (edatPromig\ >\ maxEdatPromig)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00370}00370\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ maxEdatPromig\ =\ edatPromig;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00371}00371\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ districteMax\ =\ districte.\mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{obtenirNom}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00372}00372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00373}00373\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00374}00374\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00375}00375\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00376}00376\ \ \ \ \ \ \ \ \ resum[any]\ =\ districteMax;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00377}00377\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00378}00378\ \ \ \ \ \textcolor{keywordflow}{return}\ resum;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00379}00379\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00380}00380\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00381}\mbox{\hyperlink{class_padro_aa709492625d612ac3968ce08c3cab47e}{00381}}\ pair<string,\ long>\ \mbox{\hyperlink{class_padro_aa709492625d612ac3968ce08c3cab47e}{Padro::mesJoves}}(\textcolor{keywordtype}{int}\ anyInicial,\ \textcolor{keywordtype}{int}\ anyFinal)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00382}00382\ \ \ \ \ pair<string,\ long>\ resultat\{\textcolor{stringliteral}{"{}"{}},0\ \};}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00383}00383\ \ \ \ \ \textcolor{keywordtype}{long}\ maxIncrement\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00384}00384\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00385}00385\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ entradaDistricte\ :\ districtes)\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00386}00386\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districte\ =\ entradaDistricte.second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00387}00387\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00388}00388\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ jovesInicials\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00389}00389\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ jovesFinals\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00390}00390\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00391}00391\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ itInicial\ =\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().find(anyInicial);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00392}00392\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (itInicial\ !=\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00393}00393\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ itInicial-\/>second)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00394}00394\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ edat\ =\ anyInicial\ -\/\ persona.\mbox{\hyperlink{class_persona_a274d0ed5d128c75dac2101a51d2d38c1}{obtenirAnyNaixement}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00395}00395\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (edat\ >=\ 20\ and\ edat\ <=\ 30)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00396}00396\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ jovesInicials++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00397}00397\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00398}00398\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00399}00399\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00400}00400\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00401}00401\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00402}00402\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ itFinal\ =\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().find(anyFinal);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00403}00403\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (itFinal\ !=\ districte.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().end())\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00404}00404\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ itFinal-\/>second)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00405}00405\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ edat\ =\ anyFinal\ -\/\ persona.\mbox{\hyperlink{class_persona_a274d0ed5d128c75dac2101a51d2d38c1}{obtenirAnyNaixement}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00406}00406\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (edat\ >=\ 20\ and\ edat\ <=\ 30)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00407}00407\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ jovesFinals++;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00408}00408\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00409}00409\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00410}00410\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00411}00411\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00412}00412\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ increment\ =\ jovesFinals\ -\/\ jovesInicials;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00413}00413\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00414}00414\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (increment\ >\ maxIncrement\ ||\ resultat.first\ ==\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00415}00415\ \ \ \ \ \ \ \ \ \ \ \ \ maxIncrement\ =\ increment;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00416}00416\ \ \ \ \ \ \ \ \ \ \ \ \ resultat.first\ =\ districte.\mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{obtenirNom}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00417}00417\ \ \ \ \ \ \ \ \ \ \ \ \ resultat.second\ =\ increment;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00418}00418\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00419}00419\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00420}00420\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00421}00421\ \ \ \ \ \textcolor{keywordflow}{return}\ resultat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00422}00422\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00423}00423\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00424}\mbox{\hyperlink{class_padro_a175cbefefea3c0d5798ce142c7469dc2}{00424}}\ list<string>\ \mbox{\hyperlink{class_padro_a175cbefefea3c0d5798ce142c7469dc2}{Padro::estudisEdat}}(\textcolor{keywordtype}{int}\ any,\ \textcolor{keywordtype}{int}\ districte,\ \textcolor{keywordtype}{int}\ edat,\ \textcolor{keywordtype}{int}\ codiNacionalitat)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00425}00425\ \ \ \ \ list<string>\ estudisResultat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00426}00426\ \ \ \ \ set<string>\ estudisUnics;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00427}00427\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00428}00428\ \ \ \ \ \textcolor{keyword}{auto}\ itDistricte\ =\ districtes.find(districte);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00429}00429\ \ \ \ \ \textcolor{keywordflow}{if}\ (itDistricte\ !=\ districtes.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00430}00430\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_districte}{Districte}}\&\ districteObj\ =\ itDistricte-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00431}00431\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00432}00432\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ itAny\ =\ districteObj.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().find(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00433}00433\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (itAny\ !=\ districteObj.\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{obtenirHabitantsPerAny}}().end())\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00434}00434\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ itAny-\/>second;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00435}00435\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00436}00436\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00437}00437\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ edatPersona\ =\ any\ -\/\ persona.obtenirAnyNaixement();}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00438}00438\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (edatPersona\ ==\ edat\ and\ persona.obtenirCodiPaisNaixement()==codiNacionalitat)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00439}00439\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ estudisUnics.insert(persona.obtenirNivellEstudis());}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00440}00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00441}00441\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00442}00442\ }
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00443}00443\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00444}00444\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00445}00445\ \ \ \ \ estudisResultat.assign(estudisUnics.begin(),\ estudisUnics.end());}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00446}00446\ \ \ \ \ \textcolor{keywordflow}{return}\ estudisResultat;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00447}00447\ \}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00448}00448\ \textcolor{comment}{//PRIVATE}}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00449}00449\ \ \ \ \ \textcolor{keywordtype}{void}\ Padro::afegirAny(\textcolor{keywordtype}{int}\ any,\ \textcolor{keyword}{const}\ vector<Persona>\&\ persones)\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00450}00450\ \ \ \ \ \ \ \ \ habitantsPerAny[any]\ =\ persones;}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00451}00451\ \ \ \ \ \ \ \ \ anysRegistrats.insert(any);}
+\DoxyCodeLine{\Hypertarget{_padro_8cpp_source_l00452}00452\ \ \ \ \ \}}
+
+\end{DoxyCode}

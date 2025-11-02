@@ -1,0 +1,142 @@
+\doxysection{Estudi Class Reference}
+\hypertarget{class_estudi}{}\label{class_estudi}\index{Estudi@{Estudi}}
+
+
+Representa un nivell d\textquotesingle{}estudi amb un identificador i un nom.  
+
+
+
+
+{\ttfamily \#include $<$Estudi.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_estudi_a9b9a46f67abb6186ef17f81d8b9b495e}{Estudi}} (int id, string nom)
+\begin{DoxyCompactList}\small\item\em Constructor de la classe \doxylink{class_estudi}{Estudi}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_estudi_a7a7ae02d49fe987c81e77fcb141f7ff4}{obtenir\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Obté l\textquotesingle{}identificador de l\textquotesingle{}estudi. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{class_estudi_ae0418b107b8667580d8cd32340253f1e}{obtenir\+Nom}} () const
+\begin{DoxyCompactList}\small\item\em Obté el nom de l\textquotesingle{}estudi. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_estudi_ac14ede96d7e6569b2d48df2c20946bcd}{operator==}} (const \mbox{\hyperlink{class_estudi}{Estudi}} \&estudi) const
+\begin{DoxyCompactList}\small\item\em Compara si dos estudis són iguals. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Representa un nivell d\textquotesingle{}estudi amb un identificador i un nom. 
+
+Definition at line \mbox{\hyperlink{_estudi_8h_source_l00016}{16}} of file \mbox{\hyperlink{_estudi_8h_source}{Estudi.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_estudi_a9b9a46f67abb6186ef17f81d8b9b495e}\index{Estudi@{Estudi}!Estudi@{Estudi}}
+\index{Estudi@{Estudi}!Estudi@{Estudi}}
+\doxysubsubsection{\texorpdfstring{Estudi()}{Estudi()}}
+{\footnotesize\ttfamily \label{class_estudi_a9b9a46f67abb6186ef17f81d8b9b495e} 
+Estudi\+::\+Estudi (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{string}]{nom}{}\end{DoxyParamCaption})}
+
+
+
+Constructor de la classe \doxylink{class_estudi}{Estudi}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Identificador únic de l\textquotesingle{}estudi. \\
+\hline
+{\em nom} & Nom de l\textquotesingle{}estudi. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+id \texorpdfstring{$>$}{>} 0, nom no buit. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Crea un objecte \doxylink{class_estudi}{Estudi} amb l\textquotesingle{}identificador i el nom especificats. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_estudi_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{_estudi_8cpp_source}{Estudi.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_estudi_a7a7ae02d49fe987c81e77fcb141f7ff4}\index{Estudi@{Estudi}!obtenirId@{obtenirId}}
+\index{obtenirId@{obtenirId}!Estudi@{Estudi}}
+\doxysubsubsection{\texorpdfstring{obtenirId()}{obtenirId()}}
+{\footnotesize\ttfamily \label{class_estudi_a7a7ae02d49fe987c81e77fcb141f7ff4} 
+int Estudi\+::obtenir\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté l\textquotesingle{}identificador de l\textquotesingle{}estudi. 
+
+\begin{DoxyReturn}{Returns}
+Identificador únic de l\textquotesingle{}estudi. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna l\textquotesingle{}identificador únic de l\textquotesingle{}estudi. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_estudi_8cpp_source_l00010}{10}} of file \mbox{\hyperlink{_estudi_8cpp_source}{Estudi.\+cpp}}.
+
+\Hypertarget{class_estudi_ae0418b107b8667580d8cd32340253f1e}\index{Estudi@{Estudi}!obtenirNom@{obtenirNom}}
+\index{obtenirNom@{obtenirNom}!Estudi@{Estudi}}
+\doxysubsubsection{\texorpdfstring{obtenirNom()}{obtenirNom()}}
+{\footnotesize\ttfamily \label{class_estudi_ae0418b107b8667580d8cd32340253f1e} 
+string Estudi\+::obtenir\+Nom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nom de l\textquotesingle{}estudi. 
+
+\begin{DoxyReturn}{Returns}
+Nom de l\textquotesingle{}estudi. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nom de l\textquotesingle{}estudi. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_estudi_8cpp_source_l00014}{14}} of file \mbox{\hyperlink{_estudi_8cpp_source}{Estudi.\+cpp}}.
+
+\Hypertarget{class_estudi_ac14ede96d7e6569b2d48df2c20946bcd}\index{Estudi@{Estudi}!operator==@{operator==}}
+\index{operator==@{operator==}!Estudi@{Estudi}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{class_estudi_ac14ede96d7e6569b2d48df2c20946bcd} 
+bool Estudi\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_estudi}{Estudi}} \&}]{estudi}{}\end{DoxyParamCaption}) const}
+
+
+
+Compara si dos estudis són iguals. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em estudi} & Objecte \doxylink{class_estudi}{Estudi} a comparar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Cert si els estudis tenen el mateix identificador, fals altrament. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna cert si els dos estudis tenen el mateix identificador; altrament, retorna fals. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_estudi_8cpp_source_l00018}{18}} of file \mbox{\hyperlink{_estudi_8cpp_source}{Estudi.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_estudi_8h}{Estudi.\+h}}\item 
+Estudi.\+cpp\end{DoxyCompactItemize}

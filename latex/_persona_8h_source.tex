@@ -1,0 +1,54 @@
+\doxysection{Persona.\+h}
+\hypertarget{_persona_8h_source}{}\label{_persona_8h_source}\mbox{\hyperlink{_persona_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00006}00006\ \textcolor{preprocessor}{\#ifndef\ PERSONA\_H}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00007}00007\ \textcolor{preprocessor}{\#define\ PERSONA\_H}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}Nacionalitat.h"{}}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_estudi_8h}{Estudi.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00011}00011\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00017}\mbox{\hyperlink{class_persona}{00017}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_persona}{Persona}}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00018}00018\ \{}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00019}00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00031}00031\ \ \ \ \ \mbox{\hyperlink{class_persona_a3518edcec8692eb3533a1e48be092612}{Persona}}(\textcolor{keywordtype}{int}\ codiNivellEstudis,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ nivellEstudis,\ \textcolor{keywordtype}{int}\ anyNaixement,}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ codiPaisNaixement,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ paisNaixement,\ \textcolor{keywordtype}{int}\ seccio);}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00033}00033\ \ \ \ \ \textcolor{comment}{//Pre:\ codiNivellEstudis\ >\ 0,\ nivellEstudis\ no\ buit,\ anyNaixement\ >\ 0,\ }}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00034}00034\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ codiPaisNaixement\ >\ 0,\ paisNaixement\ no\ buit,\ seccio\ >\ 0.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00035}00035\ \ \ \ \ \textcolor{comment}{//Post:\ Crea\ un\ objecte\ Persona\ amb\ els\ valors\ especificats\ inicialitzats.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00043}00043\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_persona_a274d0ed5d128c75dac2101a51d2d38c1}{obtenirAnyNaixement}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00044}00044\ \ \ \ \ \textcolor{comment}{//Pre:\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00045}00045\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ l'any\ de\ naixement\ de\ la\ persona.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00053}00053\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_persona_aaa217107841783839cad7e6de9769597}{obtenirNivellEstudis}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00054}00054\ \ \ \ \ \textcolor{comment}{//Pre:\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00055}00055\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ el\ nom\ del\ nivell\ d'estudis\ de\ la\ persona.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00063}00063\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_persona_a2d3592c6659d36ef673d59977d757a13}{obtenirCodiPaisNaixement}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00064}00064\ \ \ \ \ \textcolor{comment}{//Pre:\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00065}00065\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ el\ codi\ del\ país de\ naixement\ de\ la\ persona.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00073}00073\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_persona_aa1f2eb2e6a9edd3aaa7206b8d2ceb180}{obtenirNomNacionalitat}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00074}00074\ \ \ \ \ \textcolor{comment}{//Pre:\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00075}00075\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ el\ nom\ de\ la\ nacionalitat\ de\ la\ persona.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00083}00083\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_persona_ad3dfa0d2533574b42edf2cf6bf730f10}{obtenirSeccio}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00084}00084\ \ \ \ \ \textcolor{comment}{//Pre:\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00085}00085\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ la\ secció on\ es\ troba\ la\ persona.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00093}00093\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_persona_a34b8b16170598ee651d77ab986808b76}{obtenirCodiNivellEstudis}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00094}00094\ \ \ \ \ \textcolor{comment}{//Pre:\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00095}00095\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ el\ codi\ del\ nivell\ d'estudis\ de\ la\ persona.}}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00097}00097\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00098}00098\ \ \ \ \ \mbox{\hyperlink{class_estudi}{Estudi}}\ estudi;\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00099}00099\ \ \ \ \ \textcolor{keywordtype}{int}\ anyNaixement;\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00100}00100\ \ \ \ \ \mbox{\hyperlink{class_nacionalitat}{Nacionalitat}}\ pais;\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00101}00101\ \ \ \ \ \textcolor{keywordtype}{int}\ seccio;\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00102}00102\ \};}
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{_persona_8h_source_l00104}00104\ \textcolor{preprocessor}{\#endif\ }}
+
+\end{DoxyCode}

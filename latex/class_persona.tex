@@ -1,0 +1,220 @@
+\doxysection{Persona Class Reference}
+\hypertarget{class_persona}{}\label{class_persona}\index{Persona@{Persona}}
+
+
+Representa una persona amb informació relacionada amb el seu nivell d\textquotesingle{}estudis, nacionalitat, any de naixement i secció.  
+
+
+
+
+{\ttfamily \#include $<$Persona.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_persona_a3518edcec8692eb3533a1e48be092612}{Persona}} (int codi\+Nivell\+Estudis, const string \&nivell\+Estudis, int any\+Naixement, int codi\+Pais\+Naixement, const string \&pais\+Naixement, int seccio)
+\begin{DoxyCompactList}\small\item\em Constructor de la classe \doxylink{class_persona}{Persona}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_persona_a274d0ed5d128c75dac2101a51d2d38c1}{obtenir\+Any\+Naixement}} () const
+\begin{DoxyCompactList}\small\item\em Obté l\textquotesingle{}any de naixement de la persona. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{class_persona_aaa217107841783839cad7e6de9769597}{obtenir\+Nivell\+Estudis}} () const
+\begin{DoxyCompactList}\small\item\em Obté el nom del nivell d\textquotesingle{}estudis de la persona. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_persona_a2d3592c6659d36ef673d59977d757a13}{obtenir\+Codi\+Pais\+Naixement}} () const
+\begin{DoxyCompactList}\small\item\em Obté el codi del país de naixement de la persona. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{class_persona_aa1f2eb2e6a9edd3aaa7206b8d2ceb180}{obtenir\+Nom\+Nacionalitat}} () const
+\begin{DoxyCompactList}\small\item\em Obté el nom de la nacionalitat de la persona. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_persona_ad3dfa0d2533574b42edf2cf6bf730f10}{obtenir\+Seccio}} () const
+\begin{DoxyCompactList}\small\item\em Obté la secció on es troba la persona. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_persona_a34b8b16170598ee651d77ab986808b76}{obtenir\+Codi\+Nivell\+Estudis}} () const
+\begin{DoxyCompactList}\small\item\em Obté el codi del nivell d\textquotesingle{}estudis de la persona. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Representa una persona amb informació relacionada amb el seu nivell d\textquotesingle{}estudis, nacionalitat, any de naixement i secció. 
+
+Definition at line \mbox{\hyperlink{_persona_8h_source_l00017}{17}} of file \mbox{\hyperlink{_persona_8h_source}{Persona.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_persona_a3518edcec8692eb3533a1e48be092612}\index{Persona@{Persona}!Persona@{Persona}}
+\index{Persona@{Persona}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{Persona()}{Persona()}}
+{\footnotesize\ttfamily \label{class_persona_a3518edcec8692eb3533a1e48be092612} 
+Persona\+::\+Persona (\begin{DoxyParamCaption}\item[{int}]{codi\+Nivell\+Estudis}{, }\item[{const string \&}]{nivell\+Estudis}{, }\item[{int}]{any\+Naixement}{, }\item[{int}]{codi\+Pais\+Naixement}{, }\item[{const string \&}]{pais\+Naixement}{, }\item[{int}]{seccio}{}\end{DoxyParamCaption})}
+
+
+
+Constructor de la classe \doxylink{class_persona}{Persona}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em codi\+Nivell\+Estudis} & Codi associat al nivell d\textquotesingle{}estudis de la persona. \\
+\hline
+{\em nivell\+Estudis} & Nom del nivell d\textquotesingle{}estudis de la persona. \\
+\hline
+{\em any\+Naixement} & Any de naixement de la persona. \\
+\hline
+{\em codi\+Pais\+Naixement} & Codi del país de naixement de la persona. \\
+\hline
+{\em pais\+Naixement} & Nom del país de naixement de la persona. \\
+\hline
+{\em seccio} & Secció on es troba la persona. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+codi\+Nivell\+Estudis \texorpdfstring{$>$}{>} 0, nivell\+Estudis no buit, any\+Naixement \texorpdfstring{$>$}{>} 0, codi\+Pais\+Naixement \texorpdfstring{$>$}{>} 0, pais\+Naixement no buit, seccio \texorpdfstring{$>$}{>} 0. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Crea un objecte \doxylink{class_persona}{Persona} amb els valors especificats inicialitzats. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_persona_a274d0ed5d128c75dac2101a51d2d38c1}\index{Persona@{Persona}!obtenirAnyNaixement@{obtenirAnyNaixement}}
+\index{obtenirAnyNaixement@{obtenirAnyNaixement}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{obtenirAnyNaixement()}{obtenirAnyNaixement()}}
+{\footnotesize\ttfamily \label{class_persona_a274d0ed5d128c75dac2101a51d2d38c1} 
+int Persona\+::obtenir\+Any\+Naixement (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté l\textquotesingle{}any de naixement de la persona. 
+
+\begin{DoxyReturn}{Returns}
+Any de naixement. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna l\textquotesingle{}any de naixement de la persona. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00013}{13}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+\Hypertarget{class_persona_a34b8b16170598ee651d77ab986808b76}\index{Persona@{Persona}!obtenirCodiNivellEstudis@{obtenirCodiNivellEstudis}}
+\index{obtenirCodiNivellEstudis@{obtenirCodiNivellEstudis}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{obtenirCodiNivellEstudis()}{obtenirCodiNivellEstudis()}}
+{\footnotesize\ttfamily \label{class_persona_a34b8b16170598ee651d77ab986808b76} 
+int Persona\+::obtenir\+Codi\+Nivell\+Estudis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el codi del nivell d\textquotesingle{}estudis de la persona. 
+
+\begin{DoxyReturn}{Returns}
+Codi del nivell d\textquotesingle{}estudis. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el codi del nivell d\textquotesingle{}estudis de la persona. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00033}{33}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+\Hypertarget{class_persona_a2d3592c6659d36ef673d59977d757a13}\index{Persona@{Persona}!obtenirCodiPaisNaixement@{obtenirCodiPaisNaixement}}
+\index{obtenirCodiPaisNaixement@{obtenirCodiPaisNaixement}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{obtenirCodiPaisNaixement()}{obtenirCodiPaisNaixement()}}
+{\footnotesize\ttfamily \label{class_persona_a2d3592c6659d36ef673d59977d757a13} 
+int Persona\+::obtenir\+Codi\+Pais\+Naixement (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el codi del país de naixement de la persona. 
+
+\begin{DoxyReturn}{Returns}
+Codi del país de naixement. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el codi del país de naixement de la persona. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+\Hypertarget{class_persona_aaa217107841783839cad7e6de9769597}\index{Persona@{Persona}!obtenirNivellEstudis@{obtenirNivellEstudis}}
+\index{obtenirNivellEstudis@{obtenirNivellEstudis}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{obtenirNivellEstudis()}{obtenirNivellEstudis()}}
+{\footnotesize\ttfamily \label{class_persona_aaa217107841783839cad7e6de9769597} 
+string Persona\+::obtenir\+Nivell\+Estudis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nom del nivell d\textquotesingle{}estudis de la persona. 
+
+\begin{DoxyReturn}{Returns}
+Nom del nivell d\textquotesingle{}estudis. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nom del nivell d\textquotesingle{}estudis de la persona. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+\Hypertarget{class_persona_aa1f2eb2e6a9edd3aaa7206b8d2ceb180}\index{Persona@{Persona}!obtenirNomNacionalitat@{obtenirNomNacionalitat}}
+\index{obtenirNomNacionalitat@{obtenirNomNacionalitat}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{obtenirNomNacionalitat()}{obtenirNomNacionalitat()}}
+{\footnotesize\ttfamily \label{class_persona_aa1f2eb2e6a9edd3aaa7206b8d2ceb180} 
+string Persona\+::obtenir\+Nom\+Nacionalitat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nom de la nacionalitat de la persona. 
+
+\begin{DoxyReturn}{Returns}
+Nom de la nacionalitat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nom de la nacionalitat de la persona. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00025}{25}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+\Hypertarget{class_persona_ad3dfa0d2533574b42edf2cf6bf730f10}\index{Persona@{Persona}!obtenirSeccio@{obtenirSeccio}}
+\index{obtenirSeccio@{obtenirSeccio}!Persona@{Persona}}
+\doxysubsubsection{\texorpdfstring{obtenirSeccio()}{obtenirSeccio()}}
+{\footnotesize\ttfamily \label{class_persona_ad3dfa0d2533574b42edf2cf6bf730f10} 
+int Persona\+::obtenir\+Seccio (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté la secció on es troba la persona. 
+
+\begin{DoxyReturn}{Returns}
+Número de la secció. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna la secció on es troba la persona. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_persona_8cpp_source_l00029}{29}} of file \mbox{\hyperlink{_persona_8cpp_source}{Persona.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_persona_8h}{Persona.\+h}}\item 
+Persona.\+cpp\end{DoxyCompactItemize}

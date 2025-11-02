@@ -1,0 +1,107 @@
+\doxysection{Padro.\+h}
+\hypertarget{_padro_8h_source}{}\label{_padro_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ PADRO\_H}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ PADRO\_H}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <list>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}eines.h"{}}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_districte_8h}{Districte.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}Nacionalitat.h"{}}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_estudi_8h}{Estudi.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <iomanip>}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00015}00015\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00017}00017\ \textcolor{keyword}{using\ }ResumEdat\ =\ map<int,\ vector<pair<string,\ double>>>;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00018}00018\ \textcolor{keyword}{using\ }ResumNivellEstudis\ =\ map<int,\ vector<pair<double,\ char>>>;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00019}00019\ \textcolor{keyword}{using\ }ResumNacionalitats\ =\ map<int,\ vector<pair<string,\ int>>>;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00020}00020\ \textcolor{keyword}{using\ }ResumEstudis\ =\ map<int,\ set<string>>;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00027}\mbox{\hyperlink{class_padro}{00027}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_padro}{Padro}}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00028}00028\ \{}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00029}00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00035}00035\ \ \ \ \ \mbox{\hyperlink{class_padro_a1570f530f2c493e4ac8cc8f4910a0c0f}{Padro}}();}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00036}00036\ \ \ \ \ \textcolor{comment}{//Pre:\ cert}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00037}00037\ \ \ \ \ \textcolor{comment}{//Post:\ Inicialitza\ un\ objecte\ Padro\ buit}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00046}00046\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_padro_ac75d33c1e3e722a3f45e7ede2ffb1523}{llegirDades}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ path);}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00047}00047\ \ \ \ \ \textcolor{comment}{//Pre:\ El\ fitxer\ amb\ el\ path\ existeix\ i\ amb\ el\ format\ correcte}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00048}00048\ \ \ \ \ \textcolor{comment}{//Post:\ Llegeix\ les\ dades\ del\ fitxer\ i\ les\ carrega\ a\ l'objecte\ Padro}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00057}00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_padro_adb50ebb9b5b9293d2e0b5d5ea904a31d}{existeixAny}}\ (\textcolor{keywordtype}{int}\ any);}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00058}00058\ \ \ \ \ \textcolor{comment}{//Pre:\ cert}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00059}00059\ \ \ \ \ \textcolor{comment}{//Post:\ cert\ si\ any\ existeix\ i\ fals\ si\ no\ existeix}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00067}00067\ \ \ \ \ map<int,\ long>\ \mbox{\hyperlink{class_padro_a59658d3507d7bd123aecc71b146256f0}{obtenirNumHabitantsPerAny}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00068}00068\ \ \ \ \ \textcolor{comment}{//Pre:\ cert}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00069}00069\ \ \ \ \ \textcolor{comment}{//Post:\ Reetorna\ un\ map\ amb\ el\ nombre\ d'habitants\ per\ any}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00078}00078\ \ \ \ \ vector<long>\ \mbox{\hyperlink{class_padro_a7907328c1f8c9847391ce4152f09ca82}{obtenirNumHabitantsPerDistricte}}(\textcolor{keywordtype}{int}\ any)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00079}00079\ \ \ \ \ \textcolor{comment}{//Pre:\ 'any\ registrat\ al\ padro}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00080}00080\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ un\ vector\ amb\ el\ nombre\ d'habitants\ per\ districte\ per\ a\ un\ any}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00090}00090\ \ \ \ \ map<int,\ long>\ \mbox{\hyperlink{class_padro_a655cb85928afe9a416ce324e90ad5028}{obtenirNumHabitantsPerSeccio}}(\textcolor{keywordtype}{int}\ any,\ \textcolor{keywordtype}{int}\ districte)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00091}00091\ \ \ \ \ \textcolor{comment}{//Pre:\ any\ i\ districte\ vàlids\ (registrats\ al\ padro)}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00092}00092\ \ \ \ \ \textcolor{comment}{//Post:\ Retorna\ un\ map\ amb\ el\ nombre\ d'habitants\ per\ secció per\ al\ districte\ i\ any\ indicats.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00100}00100\ \ \ \ \ ResumEstudis\ \mbox{\hyperlink{class_padro_a875c51ab7323045e333ccbfcb07c1c45}{resumEstudis}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00101}00101\ \ \ \ \ \textcolor{comment}{//\ Pre:\ Cert.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00102}00102\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ ResumEstudis\ amb,\ per\ a\ cada\ any,\ els\ diferents\ nivells\ d'estudis\ presents}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00110}00110\ \ \ \ \ ResumEdat\ \mbox{\hyperlink{class_padro_a041d21293f09b3fb1ee9d22ece13bef6}{resumEdat}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00111}00111\ \ \ \ \ \textcolor{comment}{//\ Pre:\ Cert.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00112}00112\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ ResumEdat\ amb,\ per\ a\ cada\ any,\ els\ districtes\ i\ les\ seves\ edats\ promig.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00121}00121\ \ \ \ \ map<int,\ int>\ \mbox{\hyperlink{class_padro_a7abf15790e89639d7bbbdb1965a3aea1}{nombreEstudisDistricte}}(\textcolor{keywordtype}{int}\ districte)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00122}00122\ \ \ \ \ \textcolor{comment}{//\ Pre:\ 'districte'\ és un\ valor\ vàlid\ (1-\/6).}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00123}00123\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ map\ amb\ el\ nombre\ d'estudis\ diferents\ per\ any\ al\ districte\ indicat.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00131}00131\ \ \ \ \ ResumNivellEstudis\ \mbox{\hyperlink{class_padro_a03264959db8614688bdb84969a36c826}{resumNivellEstudis}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00132}00132\ \ \ \ \ \textcolor{comment}{//\ Pre:\ Cert.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00133}00133\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ ResumNivellEstudis\ amb,\ per\ cada\ any,\ el\ promig\ d'estudis\ per\ districte,\ }}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00134}00134\ \ \ \ \ \textcolor{comment}{//\ marcant\ el\ districte\ amb\ el\ promig\ més alt\ (+)\ i\ el\ més baix\ (-\/).}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00143}00143\ \ \ \ \ ResumNacionalitats\ \mbox{\hyperlink{class_padro_a46c7333bb9e7ce257c0ebc07f242fc74}{resumNacionalitat}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00144}00144\ \ \ \ \ \textcolor{comment}{//\ Pre:\ Cert.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00145}00145\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ ResumNacionalitats\ amb,\ per\ a\ cada\ any,\ les\ nacionalitats\ presents\ i\ }}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00146}00146\ \ \ \ \ \textcolor{comment}{//\ el\ nombre\ d'habitants\ per\ nacionalitat\ ordenats\ per\ quantitat.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00157}00157\ \ \ \ \ map<int,\ string>\ \mbox{\hyperlink{class_padro_aba2ed2ad94a28917ab20f43a5100f42e}{movimentsComunitat}}(\textcolor{keywordtype}{int}\ codiNacionalitat)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00158}00158\ \ \ \ \ \textcolor{comment}{//\ Pre:\ 'codiNacionalitat'\ és vàlid.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00159}00159\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ map\ que,\ per\ cada\ any,\ indica\ el\ districte\ amb\ més habitants\ de\ la\ }}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00160}00160\ \ \ \ \ \textcolor{comment}{//\ nacionalitat\ especificada.\ Si\ no\ hi\ ha\ habitants,\ retorna\ "{}No\ té habitants"{}.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00168}00168\ \ \ \ \ map<int,\ string>\ \mbox{\hyperlink{class_padro_a0d4996420f913cc011b979909c625c86}{movimentVells}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00169}00169\ \ \ \ \ \textcolor{comment}{//\ Pre:\ Cert.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00170}00170\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ map\ que,\ per\ cada\ any,\ indica\ el\ districte\ amb\ la\ població més\ envellida.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00180}00180\ \ \ \ \ pair<string,\ long>\ \mbox{\hyperlink{class_padro_aa709492625d612ac3968ce08c3cab47e}{mesJoves}}(\textcolor{keywordtype}{int}\ anyInicial,\ \textcolor{keywordtype}{int}\ anyFinal)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00181}00181\ \ \ \ \ \textcolor{comment}{//\ Pre:\ 'anyInicial'\ <=\ 'anyFinal',\ i\ ambdós anys\ són vàlids.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00182}00182\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ un\ pair\ amb\ el\ nom\ del\ districte\ i\ l'increment\ d'habitants\ joves\ (20-\/30\ anys)\ }}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00183}00183\ \ \ \ \ \textcolor{comment}{//\ entre\ els\ anys\ inicial\ i\ final,\ on\ l'increment\ ha\ estat\ més gran.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00184}00184\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00195}00195\ \ \ \ \ list<string>\ \mbox{\hyperlink{class_padro_a175cbefefea3c0d5798ce142c7469dc2}{estudisEdat}}(\textcolor{keywordtype}{int}\ any,\ \textcolor{keywordtype}{int}\ districte,\ \textcolor{keywordtype}{int}\ edat,\ \textcolor{keywordtype}{int}\ codiNacionalitat)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00196}00196\ \ \ \ \ \textcolor{comment}{//\ Pre:\ 'any',\ 'districte'\ i\ 'edat'\ són vàlids.\ 'codiNacionalitat'\ és vàlid.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00197}00197\ \ \ \ \ \textcolor{comment}{//\ Post:\ Retorna\ una\ llista\ d'estudis\ (nom)\ dels\ habitants\ que\ compleixen\ amb\ les\ condicions\ }}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00198}00198\ \ \ \ \ \textcolor{comment}{//\ indicades.}}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00199}00199\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00206}00206\ \ \ \ \ map<int,\ vector<Persona>>\ habitantsPerAny;\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00214}00214\ \ \ \ \ map<int,\ Districte>\ districtes;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00215}00215\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00222}00222\ \ \ \ \ map<int,\ Nacionalitat>\ nacionalitats;\ \ \ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00223}00223\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00230}00230\ \ \ \ \ map<int,\ Estudi>\ estudis;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00231}00231\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00238}00238\ \ \ \ \ set<int>\ anysRegistrats;}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00239}00239\ }
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00247}00247\ \ \ \ \ \textcolor{keywordtype}{void}\ afegirAny(\textcolor{keywordtype}{int}\ any,\ \textcolor{keyword}{const}\ vector<Persona>\&\ \mbox{\hyperlink{class_persona}{Persona}});}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00248}00248\ \};}
+\DoxyCodeLine{\Hypertarget{_padro_8h_source_l00249}00249\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

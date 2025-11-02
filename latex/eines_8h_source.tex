@@ -1,0 +1,26 @@
+\doxysection{eines.\+h}
+\hypertarget{eines_8h_source}{}\label{eines_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00001}00001\ \textcolor{preprocessor}{\#\ ifndef\ EINES\_H}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00002}00002\ \textcolor{preprocessor}{\#\ define\ EINES\_H}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00003}00003\ \textcolor{preprocessor}{\#\ include\ <string\ >}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00004}00004\ \textcolor{preprocessor}{\#\ include\ <vector\ >}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00005}00005\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00006}00006\ \textcolor{comment}{//\ pre\ :\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00007}00007\ \textcolor{comment}{//\ post\ :\ excepcions\ :\ si\ cometes\ es\ cert\ ,\ el\ primer\ caracter\ es\ "{}\ i\ no\ hi\ ha\ unes\ segones\ "{}\ que\ tanquin\ ,}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00008}00008\ \textcolor{comment}{//\ es\ genera\ una\ excepcio}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00009}00009\ \textcolor{comment}{//\ retorna\ :\ cadena\ entre\ posicio\ primer\ i\ seguent\ separador\ o\ final\ de\ linia\ .\ Si\ cometes\ es\ cert\ ,\ quan\ el}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00010}00010\ \textcolor{comment}{//\ token\ comenca\ per\ "{}\ busca\ la\ "{}\ que\ ho\ tanca\ i\ les\ elimina\ del\ token\ (si\ despres\ de\ les\ "{}\ inicials}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00011}00011\ \textcolor{comment}{//\ es\ troba\ "{}"{}\ ,\ es\ a\ dir\ ,\ dues\ "{}\ seguides\ ,\ s\ 'ignoren\ ).}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00012}00012\ \textcolor{keywordtype}{string}\ token(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ s,\ \textcolor{keywordtype}{char}\ separador,\ \textcolor{keywordtype}{bool}\ cometes,\ \textcolor{keywordtype}{long}\&\ primer,\ \textcolor{keywordtype}{long}\&\ ultim);}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00013}00013\ \textcolor{comment}{//\ pre\ :\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00014}00014\ \textcolor{comment}{//\ post\ :\ -\/-\/}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00015}00015\ \textcolor{comment}{//\ retorna\ :\ vector\ <string\ >\ amb\ tots\ els\ components\ d\ 'una\ linia\ CSV\ basica\ (\ nomes\ tractant\ separadors\ ).\ Un}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00016}00016\ \textcolor{comment}{//\ component\ esta\ format\ per\ tots\ els\ caracters\ entre\ dos\ separadors\ ,\ excepte\ el\ primer\ i\ l\ 'ultim\ .}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00017}00017\ \textcolor{comment}{//\ El\ primer\ component\ esta\ format\ per\ tots\ els\ caracters\ abans\ del\ primer\ separador\ .\ L\ 'ultim}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00018}00018\ \textcolor{comment}{//\ component\ esta\ format\ per\ tots\ els\ caracters\ despres\ de\ l\ 'ultim\ separador\ .}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00019}00019\ vector\ <string\ >\ tokens(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ s,\ \textcolor{keywordtype}{char}\ separador\ =\ \textcolor{charliteral}{','},\ \textcolor{keywordtype}{bool}\ cometes\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00020}00020\ \textcolor{preprocessor}{\#\ endif\ }\textcolor{comment}{//\ LECTURA\_EINES\_H}}
+\DoxyCodeLine{\Hypertarget{eines_8h_source_l00021}00021\ }
+
+\end{DoxyCode}

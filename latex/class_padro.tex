@@ -1,0 +1,455 @@
+\doxysection{Padro Class Reference}
+\hypertarget{class_padro}{}\label{class_padro}\index{Padro@{Padro}}
+
+
+Representa el padró d\textquotesingle{}habitants amb diverses funcionalitats per gestionar dades.  
+
+
+
+
+{\ttfamily \#include $<$Padro.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_padro_a1570f530f2c493e4ac8cc8f4910a0c0f}{Padro}} ()
+\begin{DoxyCompactList}\small\item\em Constructor de la classe \doxylink{class_padro}{Padro}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_padro_ac75d33c1e3e722a3f45e7ede2ffb1523}{llegir\+Dades}} (const string \&path)
+\begin{DoxyCompactList}\small\item\em Llegeix dades d\textquotesingle{}un fitxer i les carrega al \doxylink{class_padro}{Padro}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_padro_adb50ebb9b5b9293d2e0b5d5ea904a31d}{existeix\+Any}} (int any)
+\begin{DoxyCompactList}\small\item\em Verifica si un any existeix en el padró. \end{DoxyCompactList}\item 
+map$<$ int, long $>$ \mbox{\hyperlink{class_padro_a59658d3507d7bd123aecc71b146256f0}{obtenir\+Num\+Habitants\+Per\+Any}} () const
+\begin{DoxyCompactList}\small\item\em Obté el nombre d\textquotesingle{}habitants per cada any registrat. \end{DoxyCompactList}\item 
+vector$<$ long $>$ \mbox{\hyperlink{class_padro_a7907328c1f8c9847391ce4152f09ca82}{obtenir\+Num\+Habitants\+Per\+Districte}} (int any) const
+\begin{DoxyCompactList}\small\item\em Obté el nombre d\textquotesingle{}habitants per districte per a un any concret. \end{DoxyCompactList}\item 
+map$<$ int, long $>$ \mbox{\hyperlink{class_padro_a655cb85928afe9a416ce324e90ad5028}{obtenir\+Num\+Habitants\+Per\+Seccio}} (int any, int districte) const
+\begin{DoxyCompactList}\small\item\em Obté el nombre d\textquotesingle{}habitants per secció dins d\textquotesingle{}un districte en un any. \end{DoxyCompactList}\item 
+Resum\+Estudis \mbox{\hyperlink{class_padro_a875c51ab7323045e333ccbfcb07c1c45}{resum\+Estudis}} () const
+\begin{DoxyCompactList}\small\item\em Genera un resum dels nivells d\textquotesingle{}estudis per cada any. \end{DoxyCompactList}\item 
+Resum\+Edat \mbox{\hyperlink{class_padro_a041d21293f09b3fb1ee9d22ece13bef6}{resum\+Edat}} () const
+\begin{DoxyCompactList}\small\item\em Genera un resum de les edats promig per districte i any. \end{DoxyCompactList}\item 
+map$<$ int, int $>$ \mbox{\hyperlink{class_padro_a7abf15790e89639d7bbbdb1965a3aea1}{nombre\+Estudis\+Districte}} (int districte) const
+\begin{DoxyCompactList}\small\item\em Obté el nombre d\textquotesingle{}estudis diferents per any en un districte. \end{DoxyCompactList}\item 
+Resum\+Nivell\+Estudis \mbox{\hyperlink{class_padro_a03264959db8614688bdb84969a36c826}{resum\+Nivell\+Estudis}} () const
+\begin{DoxyCompactList}\small\item\em Genera un resum del nivell d\textquotesingle{}estudis per any. \end{DoxyCompactList}\item 
+Resum\+Nacionalitats \mbox{\hyperlink{class_padro_a46c7333bb9e7ce257c0ebc07f242fc74}{resum\+Nacionalitat}} () const
+\begin{DoxyCompactList}\small\item\em Retorna un resum de les nacionalitats presents al padró. \end{DoxyCompactList}\item 
+map$<$ int, string $>$ \mbox{\hyperlink{class_padro_aba2ed2ad94a28917ab20f43a5100f42e}{moviments\+Comunitat}} (int codi\+Nacionalitat) const
+\begin{DoxyCompactList}\small\item\em Retorna el districte amb més habitants d\textquotesingle{}una nacionalitat especificada per cada any. \end{DoxyCompactList}\item 
+map$<$ int, string $>$ \mbox{\hyperlink{class_padro_a0d4996420f913cc011b979909c625c86}{moviment\+Vells}} () const
+\begin{DoxyCompactList}\small\item\em Retorna el districte més envellit per cada any. \end{DoxyCompactList}\item 
+pair$<$ string, long $>$ \mbox{\hyperlink{class_padro_aa709492625d612ac3968ce08c3cab47e}{mes\+Joves}} (int any\+Inicial, int any\+Final) const
+\begin{DoxyCompactList}\small\item\em Identifica el districte amb l\textquotesingle{}increment més gran d\textquotesingle{}habitants joves (20-\/30 anys) en un interval de temps. \end{DoxyCompactList}\item 
+list$<$ string $>$ \mbox{\hyperlink{class_padro_a175cbefefea3c0d5798ce142c7469dc2}{estudis\+Edat}} (int any, int districte, int edat, int codi\+Nacionalitat) const
+\begin{DoxyCompactList}\small\item\em Retorna una llista d\textquotesingle{}estudis d\textquotesingle{}habitants que compleixen amb les condicions especificades. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Representa el padró d\textquotesingle{}habitants amb diverses funcionalitats per gestionar dades. 
+
+Definition at line \mbox{\hyperlink{_padro_8h_source_l00027}{27}} of file \mbox{\hyperlink{_padro_8h_source}{Padro.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_padro_a1570f530f2c493e4ac8cc8f4910a0c0f}\index{Padro@{Padro}!Padro@{Padro}}
+\index{Padro@{Padro}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{Padro()}{Padro()}}
+{\footnotesize\ttfamily \label{class_padro_a1570f530f2c493e4ac8cc8f4910a0c0f} 
+Padro\+::\+Padro (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructor de la classe \doxylink{class_padro}{Padro}. 
+
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Crea un objecte \doxylink{class_padro}{Padro} amb districtes inicialitzats. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00008}{8}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_padro_a175cbefefea3c0d5798ce142c7469dc2}\index{Padro@{Padro}!estudisEdat@{estudisEdat}}
+\index{estudisEdat@{estudisEdat}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{estudisEdat()}{estudisEdat()}}
+{\footnotesize\ttfamily \label{class_padro_a175cbefefea3c0d5798ce142c7469dc2} 
+list$<$ string $>$ Padro\+::estudis\+Edat (\begin{DoxyParamCaption}\item[{int}]{any}{, }\item[{int}]{districte}{, }\item[{int}]{edat}{, }\item[{int}]{codi\+Nacionalitat}{}\end{DoxyParamCaption}) const}
+
+
+
+Retorna una llista d\textquotesingle{}estudis d\textquotesingle{}habitants que compleixen amb les condicions especificades. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & L\textquotesingle{}any en què es busca. \\
+\hline
+{\em districte} & El districte on es busca. \\
+\hline
+{\em edat} & L\textquotesingle{}edat dels habitants. \\
+\hline
+{\em codi\+Nacionalitat} & El codi de la nacionalitat dels habitants. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Una llista amb els noms dels estudis dels habitants que compleixen les condicions. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+\textquotesingle{}any\textquotesingle{}, \textquotesingle{}districte\textquotesingle{} i \textquotesingle{}edat\textquotesingle{} són vàlids. \textquotesingle{}codi\+Nacionalitat\textquotesingle{} és vàlid. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna una llista d\textquotesingle{}estudis dels habitants que compleixen amb les condicions indicades. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00424}{424}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_adb50ebb9b5b9293d2e0b5d5ea904a31d}\index{Padro@{Padro}!existeixAny@{existeixAny}}
+\index{existeixAny@{existeixAny}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{existeixAny()}{existeixAny()}}
+{\footnotesize\ttfamily \label{class_padro_adb50ebb9b5b9293d2e0b5d5ea904a31d} 
+bool Padro\+::existeix\+Any (\begin{DoxyParamCaption}\item[{int}]{any}{}\end{DoxyParamCaption})}
+
+
+
+Verifica si un any existeix en el padró. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & L\textquotesingle{}any a verificar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Cert si l\textquotesingle{}any existeix, fals en cas contrari. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Cert si any existeix i fals si no existeix. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00091}{91}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_ac75d33c1e3e722a3f45e7ede2ffb1523}\index{Padro@{Padro}!llegirDades@{llegirDades}}
+\index{llegirDades@{llegirDades}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{llegirDades()}{llegirDades()}}
+{\footnotesize\ttfamily \label{class_padro_ac75d33c1e3e722a3f45e7ede2ffb1523} 
+int Padro\+::llegir\+Dades (\begin{DoxyParamCaption}\item[{const string \&}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Llegeix dades d\textquotesingle{}un fitxer i les carrega al \doxylink{class_padro}{Padro}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Camí del fitxer a carregar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+El nombre de línies llegides o -\/1 en cas d\textquotesingle{}error. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+El fitxer conté dades en format vàlid. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Les dades es carreguen al \doxylink{class_padro}{Padro} i els anys s\textquotesingle{}actualitzen. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00014}{14}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_aa709492625d612ac3968ce08c3cab47e}\index{Padro@{Padro}!mesJoves@{mesJoves}}
+\index{mesJoves@{mesJoves}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{mesJoves()}{mesJoves()}}
+{\footnotesize\ttfamily \label{class_padro_aa709492625d612ac3968ce08c3cab47e} 
+pair$<$ string, long $>$ Padro\+::mes\+Joves (\begin{DoxyParamCaption}\item[{int}]{any\+Inicial}{, }\item[{int}]{any\+Final}{}\end{DoxyParamCaption}) const}
+
+
+
+Identifica el districte amb l\textquotesingle{}increment més gran d\textquotesingle{}habitants joves (20-\/30 anys) en un interval de temps. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any\+Inicial} & Any inicial de l\textquotesingle{}interval. \\
+\hline
+{\em any\+Final} & Any final de l\textquotesingle{}interval. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un pair amb el nom del districte i l\textquotesingle{}increment d\textquotesingle{}habitants joves en l\textquotesingle{}interval especificat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+\textquotesingle{}any\+Inicial\textquotesingle{} \texorpdfstring{$<$}{<}= \textquotesingle{}any\+Final\textquotesingle{}, i ambdós anys són vàlids. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el districte amb l\textquotesingle{}increment més gran d\textquotesingle{}habitants joves en el període indicat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00381}{381}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_aba2ed2ad94a28917ab20f43a5100f42e}\index{Padro@{Padro}!movimentsComunitat@{movimentsComunitat}}
+\index{movimentsComunitat@{movimentsComunitat}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{movimentsComunitat()}{movimentsComunitat()}}
+{\footnotesize\ttfamily \label{class_padro_aba2ed2ad94a28917ab20f43a5100f42e} 
+map$<$ int, string $>$ Padro\+::moviments\+Comunitat (\begin{DoxyParamCaption}\item[{int}]{codi\+Nacionalitat}{}\end{DoxyParamCaption}) const}
+
+
+
+Retorna el districte amb més habitants d\textquotesingle{}una nacionalitat especificada per cada any. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em codi\+Nacionalitat} & El codi de la nacionalitat a analitzar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un map on cada entrada correspon a un any i el districte amb més habitants d\textquotesingle{}aquesta nacionalitat. Si no hi ha habitants d\textquotesingle{}aquesta nacionalitat en un any determinat, retorna "{}\+No té habitants"{}. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+\textquotesingle{}codi\+Nacionalitat\textquotesingle{} és vàlid. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Per a cada any, retorna el districte amb més habitants de la nacionalitat especificada o "{}\+No té habitants"{} si no hi ha dades disponibles. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00265}{265}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a0d4996420f913cc011b979909c625c86}\index{Padro@{Padro}!movimentVells@{movimentVells}}
+\index{movimentVells@{movimentVells}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{movimentVells()}{movimentVells()}}
+{\footnotesize\ttfamily \label{class_padro_a0d4996420f913cc011b979909c625c86} 
+map$<$ int, string $>$ Padro\+::moviment\+Vells (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Retorna el districte més envellit per cada any. 
+
+\begin{DoxyReturn}{Returns}
+Un map on cada entrada correspon a un any i el districte amb l\textquotesingle{}edat mitjana més elevada. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el districte amb la població més envellida per a cada any. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00342}{342}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a7abf15790e89639d7bbbdb1965a3aea1}\index{Padro@{Padro}!nombreEstudisDistricte@{nombreEstudisDistricte}}
+\index{nombreEstudisDistricte@{nombreEstudisDistricte}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{nombreEstudisDistricte()}{nombreEstudisDistricte()}}
+{\footnotesize\ttfamily \label{class_padro_a7abf15790e89639d7bbbdb1965a3aea1} 
+map$<$ int, int $>$ Padro\+::nombre\+Estudis\+Districte (\begin{DoxyParamCaption}\item[{int}]{districte}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nombre d\textquotesingle{}estudis diferents per any en un districte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em districte} & El districte vàlid (1-\/6). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un map on la clau és l\textquotesingle{}any i el valor és el nombre d\textquotesingle{}estudis diferents. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+\textquotesingle{}\doxylink{class_districte}{Districte}\textquotesingle{} és un valor vàlid (1-\/6). 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un map amb el nombre d\textquotesingle{}estudis diferents per any al districte indicat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00156}{156}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a59658d3507d7bd123aecc71b146256f0}\index{Padro@{Padro}!obtenirNumHabitantsPerAny@{obtenirNumHabitantsPerAny}}
+\index{obtenirNumHabitantsPerAny@{obtenirNumHabitantsPerAny}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{obtenirNumHabitantsPerAny()}{obtenirNumHabitantsPerAny()}}
+{\footnotesize\ttfamily \label{class_padro_a59658d3507d7bd123aecc71b146256f0} 
+map$<$ int, long $>$ Padro\+::obtenir\+Num\+Habitants\+Per\+Any (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nombre d\textquotesingle{}habitants per cada any registrat. 
+
+\begin{DoxyReturn}{Returns}
+Un map on la clau és l\textquotesingle{}any i el valor és el nombre d\textquotesingle{}habitants. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un map amb el nombre d\textquotesingle{}habitants per any. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00229}{229}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a7907328c1f8c9847391ce4152f09ca82}\index{Padro@{Padro}!obtenirNumHabitantsPerDistricte@{obtenirNumHabitantsPerDistricte}}
+\index{obtenirNumHabitantsPerDistricte@{obtenirNumHabitantsPerDistricte}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{obtenirNumHabitantsPerDistricte()}{obtenirNumHabitantsPerDistricte()}}
+{\footnotesize\ttfamily \label{class_padro_a7907328c1f8c9847391ce4152f09ca82} 
+vector$<$ long $>$ Padro\+::obtenir\+Num\+Habitants\+Per\+Districte (\begin{DoxyParamCaption}\item[{int}]{any}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nombre d\textquotesingle{}habitants per districte per a un any concret. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & L\textquotesingle{}any registrat al padró. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un vector on cada element correspon al nombre d\textquotesingle{}habitants en un districte. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+L\textquotesingle{}any està registrat al padró. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un vector amb el nombre d\textquotesingle{}habitants per districte per a un any. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00099}{99}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a655cb85928afe9a416ce324e90ad5028}\index{Padro@{Padro}!obtenirNumHabitantsPerSeccio@{obtenirNumHabitantsPerSeccio}}
+\index{obtenirNumHabitantsPerSeccio@{obtenirNumHabitantsPerSeccio}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{obtenirNumHabitantsPerSeccio()}{obtenirNumHabitantsPerSeccio()}}
+{\footnotesize\ttfamily \label{class_padro_a655cb85928afe9a416ce324e90ad5028} 
+map$<$ int, long $>$ Padro\+::obtenir\+Num\+Habitants\+Per\+Seccio (\begin{DoxyParamCaption}\item[{int}]{any}{, }\item[{int}]{districte}{}\end{DoxyParamCaption}) const}
+
+
+
+Obté el nombre d\textquotesingle{}habitants per secció dins d\textquotesingle{}un districte en un any. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em any} & L\textquotesingle{}any registrat al padró. \\
+\hline
+{\em districte} & El districte vàlid (1-\/6). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un map on la clau és la secció i el valor és el nombre d\textquotesingle{}habitants. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Any i districte vàlids (registrats al padró). 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un map amb el nombre d\textquotesingle{}habitants per secció per al districte i any indicats. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00111}{111}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a041d21293f09b3fb1ee9d22ece13bef6}\index{Padro@{Padro}!resumEdat@{resumEdat}}
+\index{resumEdat@{resumEdat}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{resumEdat()}{resumEdat()}}
+{\footnotesize\ttfamily \label{class_padro_a041d21293f09b3fb1ee9d22ece13bef6} 
+Resum\+Edat Padro\+::resum\+Edat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Genera un resum de les edats promig per districte i any. 
+
+\begin{DoxyReturn}{Returns}
+Un Resum\+Edat que conté, per a cada any, els districtes i les seves edats promig. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un Resum\+Edat amb, per a cada any, els districtes i les seves edats promig. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00306}{306}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a875c51ab7323045e333ccbfcb07c1c45}\index{Padro@{Padro}!resumEstudis@{resumEstudis}}
+\index{resumEstudis@{resumEstudis}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{resumEstudis()}{resumEstudis()}}
+{\footnotesize\ttfamily \label{class_padro_a875c51ab7323045e333ccbfcb07c1c45} 
+Resum\+Estudis Padro\+::resum\+Estudis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Genera un resum dels nivells d\textquotesingle{}estudis per cada any. 
+
+\begin{DoxyReturn}{Returns}
+Un Resum\+Estudis que conté, per a cada any, els diferents nivells d\textquotesingle{}estudis presents. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un Resum\+Estudis amb, per a cada any, els diferents nivells d\textquotesingle{}estudis presents. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00139}{139}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a46c7333bb9e7ce257c0ebc07f242fc74}\index{Padro@{Padro}!resumNacionalitat@{resumNacionalitat}}
+\index{resumNacionalitat@{resumNacionalitat}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{resumNacionalitat()}{resumNacionalitat()}}
+{\footnotesize\ttfamily \label{class_padro_a46c7333bb9e7ce257c0ebc07f242fc74} 
+Resum\+Nacionalitats Padro\+::resum\+Nacionalitat (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Retorna un resum de les nacionalitats presents al padró. 
+
+\begin{DoxyReturn}{Returns}
+Un Resum\+Nacionalitats amb, per a cada any, les nacionalitats presents i el nombre d\textquotesingle{}habitants per nacionalitat, ordenats per quantitat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un Resum\+Nacionalitats amb les dades detallades de cada any. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00239}{239}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+\Hypertarget{class_padro_a03264959db8614688bdb84969a36c826}\index{Padro@{Padro}!resumNivellEstudis@{resumNivellEstudis}}
+\index{resumNivellEstudis@{resumNivellEstudis}!Padro@{Padro}}
+\doxysubsubsection{\texorpdfstring{resumNivellEstudis()}{resumNivellEstudis()}}
+{\footnotesize\ttfamily \label{class_padro_a03264959db8614688bdb84969a36c826} 
+Resum\+Nivell\+Estudis Padro\+::resum\+Nivell\+Estudis (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Genera un resum del nivell d\textquotesingle{}estudis per any. 
+
+\begin{DoxyReturn}{Returns}
+Un Resum\+Nivell\+Estudis que conté, per a cada any, els nivells d\textquotesingle{}estudis i les seves classificacions. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+Cert. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna un Resum\+Nivell\+Estudis amb, per a cada any, els nivells d\textquotesingle{}estudis i les seves classificacions. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_padro_8cpp_source_l00173}{173}} of file \mbox{\hyperlink{_padro_8cpp_source}{Padro.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Padro.\+h\item 
+Padro.\+cpp\end{DoxyCompactItemize}

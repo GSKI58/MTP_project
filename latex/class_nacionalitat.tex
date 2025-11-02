@@ -1,0 +1,142 @@
+\doxysection{Nacionalitat Class Reference}
+\hypertarget{class_nacionalitat}{}\label{class_nacionalitat}\index{Nacionalitat@{Nacionalitat}}
+
+
+Representa una nacionalitat amb un identificador únic i un nom associat.  
+
+
+
+
+{\ttfamily \#include $<$Nacionalitat.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_nacionalitat_a69a4a9e63e18aced93f761bbb9cf0d77}{Nacionalitat}} (int id, string nom)
+\begin{DoxyCompactList}\small\item\em Constructor de la classe \doxylink{class_nacionalitat}{Nacionalitat}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_nacionalitat_ad6b20a84453e176f3880e46a0923ac03}{obtenir\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Obtén l\textquotesingle{}identificador de la nacionalitat. \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{class_nacionalitat_af250dcafe670bef93b37a933d05e0a29}{obtenir\+Nom}} () const
+\begin{DoxyCompactList}\small\item\em Obtén el nom de la nacionalitat. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_nacionalitat_a174532d462c4f20e184198aa4b305a5a}{operator==}} (const \mbox{\hyperlink{class_nacionalitat}{Nacionalitat}} \&nacio) const
+\begin{DoxyCompactList}\small\item\em Compara si dues nacionalitats són iguals. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Representa una nacionalitat amb un identificador únic i un nom associat. 
+
+Definition at line \mbox{\hyperlink{_nacionalitat_8h_source_l00011}{11}} of file \mbox{\hyperlink{_nacionalitat_8h_source}{Nacionalitat.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_nacionalitat_a69a4a9e63e18aced93f761bbb9cf0d77}\index{Nacionalitat@{Nacionalitat}!Nacionalitat@{Nacionalitat}}
+\index{Nacionalitat@{Nacionalitat}!Nacionalitat@{Nacionalitat}}
+\doxysubsubsection{\texorpdfstring{Nacionalitat()}{Nacionalitat()}}
+{\footnotesize\ttfamily \label{class_nacionalitat_a69a4a9e63e18aced93f761bbb9cf0d77} 
+Nacionalitat\+::\+Nacionalitat (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{string}]{nom}{}\end{DoxyParamCaption})}
+
+
+
+Constructor de la classe \doxylink{class_nacionalitat}{Nacionalitat}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Identificador únic de la nacionalitat. Ha de ser un valor positiu. \\
+\hline
+{\em nom} & Nom de la nacionalitat. No pot estar buit. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondition}
+id \texorpdfstring{$>$}{>} 0, nom no buit. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Crea un objecte \doxylink{class_nacionalitat}{Nacionalitat} amb l\textquotesingle{}identificador i el nom especificats. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_nacionalitat_8cpp_source_l00005}{5}} of file \mbox{\hyperlink{_nacionalitat_8cpp_source}{Nacionalitat.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_nacionalitat_ad6b20a84453e176f3880e46a0923ac03}\index{Nacionalitat@{Nacionalitat}!obtenirId@{obtenirId}}
+\index{obtenirId@{obtenirId}!Nacionalitat@{Nacionalitat}}
+\doxysubsubsection{\texorpdfstring{obtenirId()}{obtenirId()}}
+{\footnotesize\ttfamily \label{class_nacionalitat_ad6b20a84453e176f3880e46a0923ac03} 
+int Nacionalitat\+::obtenir\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtén l\textquotesingle{}identificador de la nacionalitat. 
+
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}identificador únic de la nacionalitat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna l\textquotesingle{}identificador únic de la nacionalitat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_nacionalitat_8cpp_source_l00009}{9}} of file \mbox{\hyperlink{_nacionalitat_8cpp_source}{Nacionalitat.\+cpp}}.
+
+\Hypertarget{class_nacionalitat_af250dcafe670bef93b37a933d05e0a29}\index{Nacionalitat@{Nacionalitat}!obtenirNom@{obtenirNom}}
+\index{obtenirNom@{obtenirNom}!Nacionalitat@{Nacionalitat}}
+\doxysubsubsection{\texorpdfstring{obtenirNom()}{obtenirNom()}}
+{\footnotesize\ttfamily \label{class_nacionalitat_af250dcafe670bef93b37a933d05e0a29} 
+string Nacionalitat\+::obtenir\+Nom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Obtén el nom de la nacionalitat. 
+
+\begin{DoxyReturn}{Returns}
+El nom de la nacionalitat. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna el nom de la nacionalitat. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_nacionalitat_8cpp_source_l00013}{13}} of file \mbox{\hyperlink{_nacionalitat_8cpp_source}{Nacionalitat.\+cpp}}.
+
+\Hypertarget{class_nacionalitat_a174532d462c4f20e184198aa4b305a5a}\index{Nacionalitat@{Nacionalitat}!operator==@{operator==}}
+\index{operator==@{operator==}!Nacionalitat@{Nacionalitat}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{class_nacionalitat_a174532d462c4f20e184198aa4b305a5a} 
+bool Nacionalitat\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_nacionalitat}{Nacionalitat}} \&}]{nacio}{}\end{DoxyParamCaption}) const}
+
+
+
+Compara si dues nacionalitats són iguals. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nacio} & Una altra nacionalitat a comparar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Cert si les dues nacionalitats tenen el mateix identificador; fals altrament. 
+\end{DoxyReturn}
+\begin{DoxyPrecond}{Precondition}
+-- 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondition}
+Retorna cert si les dues nacionalitats tenen el mateix identificador; altrament, retorna fals. 
+\end{DoxyPostcond}
+
+
+Definition at line \mbox{\hyperlink{_nacionalitat_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{_nacionalitat_8cpp_source}{Nacionalitat.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Nacionalitat.\+h\item 
+Nacionalitat.\+cpp\end{DoxyCompactItemize}

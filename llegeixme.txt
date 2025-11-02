@@ -1,0 +1,3 @@
+En el meu programa hi ha un error que no he pogut solucionar, el padroCurt funciona correctament, però en el padroLlarg hi ha errors de lectura del fitxer. tot i aixo llegeix linies pero el resultat no és l'esperat.
+
+A més, la sortida per pantalla no es exactament igual al de els exemples proporcionats tot i així els resultats són els correctes en el padroCurt.

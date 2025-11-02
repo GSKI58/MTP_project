@@ -1,0 +1,103 @@
+\doxysection{Districte.\+cpp}
+\hypertarget{_districte_8cpp_source}{}\label{_districte_8cpp_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ DISTRICTE\_H}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#define\ DISTRICTE\_H}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_districte_8h}{Districte.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00006}00006\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00008}00008\ \textcolor{comment}{//Constructor}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00009}\mbox{\hyperlink{class_districte_a90130914220b5a689c48f54271d0c1df}{00009}}\ \mbox{\hyperlink{class_districte_a90130914220b5a689c48f54271d0c1df}{Districte::Districte}}()\ :\ codi(0)\ \{\}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00010}\mbox{\hyperlink{class_districte_abace200ae59ab22e3b80865bfcf6f9df}{00010}}\ \mbox{\hyperlink{class_districte_a90130914220b5a689c48f54271d0c1df}{Districte::Districte}}(\textcolor{keywordtype}{int}\ codiDistricte)\ :\ codi(codiDistricte)\{\}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00012}\mbox{\hyperlink{class_districte_aea851e797bcefcdaf3c08e1176dc04b8}{00012}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_districte_aea851e797bcefcdaf3c08e1176dc04b8}{Districte::afegir}}(\textcolor{keywordtype}{int}\ any,\ \textcolor{keywordtype}{int}\ codiNivellEstudis,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ nivellEstudis,}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordtype}{int}\ anyNaixement,\ \textcolor{keywordtype}{int}\ codiNacionalitat,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ nomNacionalitat,\ \textcolor{keywordtype}{int}\ seccio)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00014}00014\ \ \ \ \ \textcolor{comment}{//\ Crear\ el\ objeto\ Persona\ con\ todos\ los\ parámetros}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00015}00015\ \ \ \ \ \mbox{\hyperlink{class_persona}{Persona}}\ persona(codiNivellEstudis,\ nivellEstudis,\ anyNaixement,\ codiNacionalitat,\ nomNacionalitat,\ seccio);}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00017}00017\ \ \ \ \ \textcolor{comment}{//\ Agregar\ la\ persona\ al\ mapa\ habitantsPerAny}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00018}00018\ \ \ \ \ habitantsPerAny[any].push\_back(persona);}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00019}00019\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00021}\mbox{\hyperlink{class_districte_aba6dabe785e21cba5778ecb754103d92}{00021}}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{class_districte_aba6dabe785e21cba5778ecb754103d92}{Districte::obtenirNumHabitants}}(\textcolor{keywordtype}{int}\ any)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ habitantsPerAny.find(any);}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ habitantsPerAny.end())\ \textcolor{keywordflow}{return}\ it-\/>second.size();}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00026}00026\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00028}\mbox{\hyperlink{class_districte_ab66aae3b619f62940d7efb9f798b3877}{00028}}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_districte_ab66aae3b619f62940d7efb9f798b3877}{Districte::obtenirEdatMitjana}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00029}00029\ \ \ \ \ \textcolor{keywordtype}{int}\ sumaEdats\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordtype}{int}\ numHabitants\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00031}00031\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ parell\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ parell.second;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ edat\ =\ 2024\ -\/\ persona.obtenirAnyNaixement();}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ sumaEdats\ +=\ edat;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ ++numHabitants;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00038}00038\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00040}00040\ \ \ \ \ \textcolor{keywordflow}{if}\ (numHabitants\ ==\ 0)\ \textcolor{keywordflow}{return}\ 0.0;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00042}00042\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{double}\textcolor{keyword}{>}(sumaEdats)\ /\ numHabitants;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00043}00043\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00045}\mbox{\hyperlink{class_districte_ab39a31487bd76f927608ab3ef02254ae}{00045}}\ vector<string>\ \mbox{\hyperlink{class_districte_ab39a31487bd76f927608ab3ef02254ae}{Districte::resumEstudis}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{return}\ vector<string>(estudis.begin(),\ estudis.end());}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00047}00047\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00049}\mbox{\hyperlink{class_districte_a17190a6a3cef0f4e676f99e394ff36e5}{00049}}\ vector<string>\ \mbox{\hyperlink{class_districte_a17190a6a3cef0f4e676f99e394ff36e5}{Districte::resumNacionalitats}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00050}00050\ \ \ \ \ \textcolor{keywordflow}{return}\ vector<string>(nacionalitats.begin(),\ nacionalitats.end());}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00051}00051\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00053}\mbox{\hyperlink{class_districte_af3afab9688172f2c362c9fac1110b7fd}{00053}}\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{class_districte_af3afab9688172f2c362c9fac1110b7fd}{Districte::comptaEdatNacionalitat}}(\textcolor{keywordtype}{int}\ anyNaixement,\ \textcolor{keywordtype}{int}\ codiNacionalitat)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00054}00054\ \ \ \ \ \textcolor{keywordtype}{long}\ count\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ parell\ :\ habitantsPerAny)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<Persona>\&\ habitants\ =\ parell.second;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ habitants)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (persona.obtenirAnyNaixement()\ ==\ anyNaixement\ \&\&}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ persona.obtenirCodiPaisNaixement()\ ==\ codiNacionalitat)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ count++;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00065}00065\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{return}\ count;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00068}00068\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00070}\mbox{\hyperlink{class_districte_a8760ec5db410209e5886b69e4a7ccbf6}{00070}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_districte_a8760ec5db410209e5886b69e4a7ccbf6}{Districte::estudisUnicsPerAny}}(\textcolor{keywordtype}{int}\ any)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00071}00071\ \ \ \ \ set<string>\ estudisUnics;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00073}00073\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ habitantsPerAny.find(any);}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00074}00074\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ habitantsPerAny.end())\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \textcolor{comment}{//Recorre\ cada\ persona\ del\ vector}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \mbox{\hyperlink{class_persona}{Persona}}\&\ persona\ :\ it-\/>second)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ estudisUnics.insert(persona.\mbox{\hyperlink{class_persona_aaa217107841783839cad7e6de9769597}{obtenirNivellEstudis}}());}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00079}00079\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00081}00081\ \ \ \ \ \textcolor{keywordflow}{return}\ estudisUnics.size();}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00082}00082\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00083}\mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{00083}}\ \textcolor{keyword}{const}\ map<int,\ vector<Persona>>\&\ \mbox{\hyperlink{class_districte_a005cfd7597ee823d9cfa1d592008b0ef}{Districte::obtenirHabitantsPerAny}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{return}\ habitantsPerAny;}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00085}00085\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00087}\mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{00087}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_districte_abdc6aa6eeed58870d78ea5cffb34720e}{Districte::obtenirNom}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00088}00088\ \ \ \ \ \textcolor{keywordflow}{switch}\ (codi)\ \{}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00089}00089\ \ \ \ \ \textcolor{keywordflow}{case}\ 1:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Carme,\ Vila-\/roja"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00090}00090\ \ \ \ \ \textcolor{keywordflow}{case}\ 2:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Eixample,\ Montilivi"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00091}00091\ \ \ \ \ \textcolor{keywordflow}{case}\ 3:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Santa\ Eugenia,\ Mas\ Xirgu"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{case}\ 4:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Casc\ Antic"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00093}00093\ \ \ \ \ \textcolor{keywordflow}{case}\ 5:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Montjuic,\ Pont\ major"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00094}00094\ \ \ \ \ \textcolor{keywordflow}{case}\ 6:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Sant\ Ponc,\ Domeny,\ Taiala"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{keywordflow}{default}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Districte\ desconegut"{}};}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00096}00096\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00097}00097\ \}}
+\DoxyCodeLine{\Hypertarget{_districte_8cpp_source_l00098}00098\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
